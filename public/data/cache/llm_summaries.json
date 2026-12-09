@@ -27723,5 +27723,185 @@
       "cs.AI",
       "cs.CL"
     ]
+  },
+  "arxiv:2612.12167|1dccd51d8804ec7a67609bbe011c69783272d038|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Memory capacity limits the size of language models that can be trained and served on given hardware. Quantization lowers the precision of each weight, but leaves the number of trainable parameters unchanged, and with it the gradients and optimizer states that dominate training memory. We introduce Latent Tensor Rematerialization (LTR), which generates each weight matrix on demand from compressed latent codes with small learned generators, and in doing so converts a standard matrix into a recomputable activation. This reduces memory usage by directly storing fewer parameters and optimizer states, as an alternative to lowering precision. Moreover, LTR leverages underutilized compute to reduce the number of parameters that must be stored, and its full-precision parameters remain compatible with quantization. We validate the effectiveness of LTR with Bicameral, a LLaMA-style transformer architecture whose weight matrices are generated on demand by small decoders. We train Bicameral models with 2B effective parameters on 10B and 40B tokens, and find that Bicameral matches the uncompressed baseline on perplexity and zero-shot benchmarks at both horizons while reducing stored parameters by 50% and training memory usage by up to 48%",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG"
+    ]
+  },
+  "arxiv:2612.11982|9d1802beebdcc459aad09c66955235ef5e1ba6b3|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "LLM agents increasingly face long-horizon tasks requiring sustained reasoning over extended interaction histories. What agents need to remember depends on what they will be asked, yet memory must be constructed well in advance. To accommodate diverse future queries, existing systems tend to preserve increasingly rich memories, driving up both construction and inference costs. However, preserving access to historical information does not require retaining all of it in constructed memory. Building on this insight, we introduce FlashMem, a framework that co-designs agent memory and LLM serving. Its memory organization provides readily usable context while guiding on-demand access to original evidence. At the serving level, we observe that memory workloads repeatedly process the same text segments under varying prompt compositions, exposing substantial opportunities for computation reuse beyond shared prefixes. The serving engine exploits this property through efficient KV reuse, accelerating both the proposed and existing memory pipelines. Across LoCoMo, LME-S, and HaluMem, FlashMem achieves performance improvements of 10.9%, 33.1%, and 62.3%, respectively, while reducing inference costs by 93.4%, 91.1%, and 83.2%. Compared with state-of-the-art PIC methods, FlashMem reduces time to first token (TTFT) by 30.2%, while requiring 84.6% less persistent KV storage than RAG with PIC. Our full code and results will be released at https://github.com/kvcache-ai/FlashMEM.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL"
+    ]
+  },
+  "arxiv:2612.11878|09a83c8c3aefcbdd8da501df17c62c24cb0843bf|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Large language models are often bottlenecked by memory bandwidth and storage, motivating ultra-low-bit parameter compression. Existing vector quantization (VQ) methods rely on explicit codebooks or complex structured decoding, making high-dimensional VQ costly. We show that increasing vector dimension consistently improves reconstruction quality and prove that random codebooks in $2d$ dimensions outperform any structured codebook in $d$ dimensions at the same bitrate. We introduce PRQ, which represents vectors as compact pseudo-random seeds and decodes them directly into FP4 values through lightweight deterministic generation. PRQ enables large, implicit high-dimensional codebooks without codebook storage, with efficient on-the-fly decoding for FP4 tensor-core inference. Across the Qwen3.8, Gemma-4, DeepSeek-V4, and Nemotron-3.5 families, PRQ achieves competitive accuracy with prior VQ methods on reasoning and agentic benchmarks. With finetuning, 16-dimensional PRQ achieves Pareto-optimal accuracy-compression trade-offs at 1 bit per parameter, extending beyond the commonly assumed 2-bit limit. On DGX Spark, PRQ achieves up to 3.7x GEMM speedup and up to 38% higher end-to-end generation throughput over NVFP4.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG",
+      "cs.AI"
+    ]
+  },
+  "arxiv:2612.12170|48a6311dfc61fc9b10a43d51e19ae0b217431547|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "N:M sparsity is the pattern hardware accelerates, but selecting its masks well is either cheap or good, not both: one-shot pruners leave a large quality gap to end-to-end learned masks, while the learned reference, MaskLLM, needs over a thousand GPU-hours and hundreds of gigabytes of GPU memory at 2:4, and runs out of memory beyond it. We present BLADE (Block-Level Adaptive mask Discovery with Error compensation), which reaches learned-mask quality at a small fraction of end-to-end cost by recasting whole-model N:M compression as a sequence of block-local solves: each block takes its inputs from the already-compressed stream and trains against the dense model's outputs, so upstream error is absorbed rather than compounded, and each solve runs a differentiable Gumbel-softmax search over the block's per-group keep-patterns, then re-optimizes the surviving weights under the frozen mask. Block-local mask learning sees a gradient that vanishes as the relaxation hardens; with a fair per-optimizer search, only the sign-based Lion transfers, carrying one mask-stage configuration per pattern, tuned on a single block of the smallest model, unchanged across blocks and models. Against one-shot and learned baselines on three non-reasoning models, BLADE-Full matches MaskLLM's 2:4 downstream accuracy with about 26x less GPU memory and 49x fewer GPU-hours on a single GPU, and at 4:8, where no end-to-end learned masks exist, it attains the best downstream accuracy on every model, 2.0% to 3.5% points above the strongest baseline, its 4:8 models surpassing MaskLLM's 2:4 accuracy. On three reasoning models from 0.6B to 20B parameters, with their MLP projections pruned at 4:8, BLADE-Full retains 78%, 85%, and 92% of dense thinking-mode accuracy, against 59%, 81%, and 88% for the strongest one-shot baseline. At the stricter 2:4 pattern, it matches or exceeds that baseline's 4:8 accuracy on all three.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI、cs.LG主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AI",
+      "cs.LG"
+    ]
+  },
+  "arxiv:2612.12081|e47993f9bf355059cd191da5ee6387cc8a06693a|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Sparse weight matrices can reduce the cost of a transformer's MLP, which holds most of the model's weights. However, a dense kernel still stores, reads, and multiplies every zero, so a sparse model runs no faster than the dense original. We present Spartan, an IO-aware block-sparse matrix-multiplication kernel in Triton for SwiGLU MLPs that packs kept blocks contiguously so memory traffic scales with kept weights, and fuses the gate, up, and activation into one launch. Evaluated on A100 and H100 GPUs against dense cuBLAS, NVIDIA's 2:4 sparse kernel (cuSPARSELt), and a reduced-width dense MLP, Spartan lifts Qwen3-8B batch-1 decode throughput by 21-40% on an H100 and 33-57% on an A100 at 50-80% MLP sparsity while cutting memory by up to half. In decode it beats NVIDIA 2:4 and matches the reduced-width MLP. On compute-bound prefill products it beats dense from 50% sparsity (most strongly at block size 128) while trailing the reduced-width MLP, and in equal-budget 50% accuracy recovery on Qwen3-1.7B both 2:4 and whole-neuron pruning remain ahead.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.DC主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG",
+      "cs.DC"
+    ]
+  },
+  "arxiv:2612.11762|09cfb0d40b5b7d3ee3c554a612242aeebce34dfd|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Modern streaming AI systems used for live operation are often constrained at the data ingestion layer even before arriving at the inference layer where the computational research community has devoted substantially more attention to model-serving optimizations. We aim to address the data movement and write-path bottlenecks that determine whether the time-relevant data reaches the inference acceleration stage with sufficient throughput and determinism to be used in real-time decision support situations. We present performance results from benchmark tests of an Intelligent Memory Fabric that sustains up to 2 orders of magnitude higher image ingestion rate than the conventional baseline, achieving over 200,000 frames per second. This fabric is based on a post-quantum cryptographic (PQC) zero-trust architecture that consumes as low as 3 micro-second write latency. This alleviates the data movement bottlenecks that have constrained enterprise inference deployments and can also extend the service life of existing memory infrastructure. Collectively, these capabilities provide a foundational infrastructure for high rate data ingestion for streaming AI at enterprise scale.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG",
+      "cs.AI",
+      "cs.PF"
+    ]
+  },
+  "arxiv:2612.11997|481a5b8e1c6d12aa71f677d829c446873dd8dd98|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Compressed reasoning models are usually validated by one accuracy value at one generation budget, which hides how long chain-of-thought breaks. We study 84 compressed variant-task combinations of six reasoning models from three families, on math, science, general reasoning and code. Severe compression (3-bit weights or 50% sparsity) raises non-termination in 48 of 49 combinations (Holm-corrected), in two forms. Pruning and uncalibrated 3-bit quantization mostly produce token-periodic loops, of which doubling the budget resolves 1%; GPTQ at 3 bits mostly produces long traces without a loop, many of which end within a doubled budget. Forcing an answer recovers a median of 20% of the loss, so the failure is not mainly one of stopping. Real llama.cpp kernels reproduce it, including total non-termination in a 1-bit format. Practical guidance follows: calibrated 4-bit quantization of a larger model is close to a smaller dense model at equal weight memory while 3-bit is not, calibration length matters for 3-bit GPTQ, and a causal loop detector approaches the accuracy of forcing an answer with 29-64% fewer tokens for loop-dominated compressors. Compression does not make repetition more self-reinforcing; compressed models start loops from states that the dense model leaves.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+    ]
+  },
+  "arxiv:2612.12206|78c013887b2961ee80896355e211f69bb69ecbfd|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Finite-corpus language modeling offers an opportunity to make local generation constraints explicit rather than learn them entirely through model parameters. We integrate Token-Merged Graphs (TMGs), deterministic transition memories that merge all occurrences of a token and retain attested directed bigrams, into autoregressive language modeling. The integration combines graph-informed embedding initialization, training-time support masking, and a word-piece trie at evaluation and decoding. The WikiText-103 graph occupies 43.4MB and covers 95.8% of shared test transitions, versus 84.3% for WikiText-2; BookCorpus demonstrates sublinear growth at approximately 1.3B-token construction scale. On PTB, WikiText-2, and WikiText-103, 93--136M-parameter models achieve covered-position constrained perplexities of 14.45, 11.61, and 13.57 with low three-seed variation. Three-seed PTB controls favor graph initialization over random and window-1 word2vec in both constrained settings, with an 8.7--13.9% reduction under TMG-only scoring; the constraint also applies after unmasked training. Our coverage-aware evaluation separates position selection from support renormalization on a fixed checkpoint. The resulting interface provides compact, inspectable corpus-specific local control and an empirical protocol for evaluating support-constrained language models.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL",
+      "cs.AI"
+    ]
+  },
+  "arxiv:2612.11826|755ea946ed3ae2a371974b5679a9c703144f815a|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Autoregressive LLMs and Chain-of-Thought (CoT) reasoning models (o1, o3, DeepSeek-R1) are widely deployed in agentic AI and Model Context Protocol (MCP) workflows under the assumption that scaling parameters or test-time compute achieves deterministic AI safety. In this working preprint, we report preliminary empirical results testing that assumption across 11 suites (3,829 test cases) of the Berkeley Function Calling Leaderboard (BFCL V4), comparing our local CPU execution of YPipe against officially published BFCL V4 leaderboard scores of 109 external models (not re-run by us). First, published leaderboard baselines show that parameter scaling and precondition safety are orthogonal: scaling Llama-3 by 70x (1B to 70B) raises Python AST accuracy from 75.0% to 96.2%, yet degrades Live Irrelevance abstention from 67.3% to 40.38%. Second, we define a five-criterion taxonomy separating partial bolt-on wrappers (Outlines JSON grammar masks, Vector RAG, GraphRAG, latent world models, prompt filters) from Full-Stack Neuro-Symbolic AI (Hybrid AI uniting System 1 Small Language Models with System 2 symbolic verification). Third, evaluating YPipe (https://ypipe.com) -- a sovereign, local-first Full-Stack Neuro-Symbolic AI Platform by iunera -- at the 0.8B CPU SLM floor (Qwen3.5-0.8B) across 3,639 executed cases yields 38.22% executed accuracy (36.33% over all 3,829 cases) while surpassing published scores of 70B-671B and reasoning models on safety guardrails: 62.97% on Live Irrelevance (beating Llama-3.3-70B, p = 2.8e-21, and DeepSeek-V3.2 671B), 14.00% on Missing-Parameter Abstention (Rank 58/110, p = 2.7e-9 vs. 0% 1B-253B baselines), and 87.50% on Live Relevance (Rank 27/110, above o3, Claude-Opus-4-5, and GPT-5.2), with 0.0% missing-parameter fabrication for verifiable, explainable AI (XAI) and on-premise EU AI Act compliance.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI、cs.CL主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LO",
+      "cs.SE"
+    ]
+  },
+  "arxiv:2612.11729|11fefbf41009c47e9cac22c834dffc95f658d698|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "This paper presents an observability mechanism for LLM internals that simultaneously captures forward activations and Vector-Jacobian Products (VJPs) of target output logits. It provides lightweight, hook based implementation designed to extract runtime tensors and target gradients safely across layers. A down-sampled subset of these captured tensors are rendered into text based visual maps and Graphics Interchange Format(GIF) animations. This framework provides an illustrative and intuitive interface for analyzing the internal states and semantic interpretations of deep models, enabling architecture debugging, training diagnostics, and dynamic routing.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG"
+    ]
+  },
+  "arxiv:2612.12218|6b9864e8547e21e5bb7ac471e5346fd490f6650e|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Modern deep learning relies on multi-layer backpropagation, sequence-length activation buffers, global normalization (Softmax or partition functions), and often modality-specific network architectures. We propose a modality-agnostic, general-purpose local unsupervised learning architecture that operates on arbitrary bidirectional and cyclic neural graphs using strictly 1-hop local updates---without backpropagation, global Softmax or model-sampling phases, external labels, or sequence-length history storage. Part I (Sections 1--4) develops a distribution-agnostic general theory uniting four elements: (1) circuit-wide normalized probability density estimation, (2) a causal probabilistic model with finite transmission delay (1-step lag) that automatically preserves unit global normalization $Z(θ) \\equiv 1$ on arbitrary cyclic graphs, (3) 1-hop local decomposition via variational free energy, and (4) unified local gradient descent over both neural states and synaptic parameters with timescale separation. Part II (Sections 5--8) applies this framework to a minimal worked example using binary Bernoulli and continuous Gaussian distributions, deriving a sampling-free local quadratic upper bound and explicit per-step update equations (fast local relaxation, prediction-error Hebbian plasticity, and automatic variance-weighted $L_2$ weight decay), along with a term-by-term comparison with conventional machine learning, a constant-$O(1)$-memory online (stream-by-stream) learning algorithm, a self-contained minimal reference implementation with visual verification of online learning, prediction, and autonomous generation, and its direct suitability for physically parallel neuromorphic hardware.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、q-bio.NC主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG",
+      "q-bio.NC"
+    ]
+  },
+  "arxiv:2612.12185|cf0c166b42b7d0fee2fb2703d30e67515b0bf9af|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "We introduce Tokenized Neural Fields (TNF), a unified framework for representing continuous signals through a compact set of learnable tokens. The tokens are optimized against a shared coordinate-conditioned decoder. Unlike encoder-based pipelines or global latent codes, TNF provides a structured tokenization in which tokens interact with coordinate queries via cross-attention. By learning tokens directly through gradient-based optimization rather than from fixed grids or patches, TNF naturally handles the sparse, scattered, non-uniform observation regimes that are characteristic of scientific data. We validate TNF across 1D functions, 2D physical fields (Navier-Stokes fluid dynamics and simulated black-hole imaging), ERA5 weather reanalysis, 2D natural images, and 3D scenes. We show that TNF reconstructs signals more accurately than grid-based and image encoders whose representations are the same size or up to an order of magnitude larger, when trained on the same data. This comes at the cost of test-time optimization of the tokens. With a learned prior over the tokens, posterior sampling reaches a lower CRPS and posterior-mean error than Gaussian and neural processes when observations are sparse. TNF tokens further develop content-adaptive attention without supervision, support interpolation between signals, and support downstream generative modeling. Together these results position learned tokenization as a flexible primitive for representing and reasoning about continuous scientific signals.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG"
+    ]
+  },
+  "arxiv:2612.11732|2fc9a16dd02b04c4a4e5d06ce2e2bd730b7ae246|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Emerging 4-bit GEMM formats such as NVFP4 and MXFP4 provide markedly higher throughput with native hardware support, spurring efforts to close the gap between FP4 and BF16 training using methods like random Hadamard transforms and stochastic rounding. However, current approaches still show an accuracy deficit relative to BF16 when trained with the same token budget. In this paper, through controlled operand-level ablations, we analyze the source of this deficit and identify forward activation and weight quantization as key conditional contributors. In response, we introduce ResRound, which reduces quantization error to obtain better convergence than NVFP4 while maintaining NVFP4-level throughput via three new techniques. First, we leverage sparse activation residuals (SAR) by selecting large mean-centered activation outliers using a two-sided threshold and restoring them as a sparse BF16 residual, thereby reducing forward-pass computation error. Second, we propose activation-aware weight rounding (AWR), which uses sampled quantized activations to adjust specific E2M1 up/down rounding choices while keeping the native NVFP4 scaling factors unchanged. Third, we design a fused kernel that integrates residual selection, activation quantization, sparse BF16 correction, and NVFP4 GEMM into a single operation, minimizing the extra compute cost of SAR and AWR without altering the backward pass graph. On eight NVIDIA Blackwell GPUs, ResRound achieves $1.33\\times$/$1.30\\times$ the BF16 training throughput on Llama 2 7B/Llama 3.1 8B, while preserving 96.6%/96.3% of the throughput of the state-of-the-art NVFP4 implementation in Transformer Engine (TE-NVFP4). For GPT-2 345M and Llama 1.24B, ResRound recovers 30.7% and 40.0% of the final-5% mean validation-loss gap between TE-NVFP4 and BF16, respectively.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.DC主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG",
+      "cs.DC"
+    ]
+  },
+  "arxiv:2612.11733|3c29c7bfe9d3d19f00722e93550acaaf830e1de2|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "A practitioner with one consumer GPU and a specialized task faces four decisions: how large a base model to use, where to put adapters, which parameter-efficient fine-tuning (PEFT) method to use, and at what precision to hold the frozen weights. The literature answers the third at length and the others barely at all. We run the full cross-product of six PEFT methods (LoRA, QLoRA, DoRA, PiSSA, LoftQ, AdaLoRA), three base models (Qwen2.5-1.5B/7B, Llama-3-8B) and two math benchmarks (GSM8K, MATH) under one budget, three seeds per cell, with Holm-Bonferroni-corrected significance tests and matched RTX 4060/4090 profiling. The four decisions differ in value by over an order of magnitude. Ordered by effect on GSM8K accuracy: base-model scale (+12.10 points, 1.5B to 7B at fixed 4-bit precision), adapter placement (+5.80, attention-only to all-linear), adapter method (+2.20, LoRA to PiSSA), rank (+1.70, r=16 to 64) and weight precision (+0.80, 4-bit to BF16); the scale row spans 1.5B to 7B and the rest are measured at 1.5B. Normalized by the VRAM each decision costs, scale returns 3.56 points/GB against precision's 0.29, a factor of 12.5, so 4-bit quantization is better understood as the enabling step for the decision that matters most than as a memory-saving compromise. We also correct a framing error common in this area, including our own earlier report: an adapted 1.5B model does beat an unadapted 7B model (71.40 +/- 0.27 vs 68.50 +/- 0.42, p=0.001), but loses to an adapted 7B by 11.90 points and to 4-bit 7B adaptation by 9.10 points at equal memory, so adaptation substitutes for scale only when inference cost, not training memory, binds. The method ordering is identical across all models and benchmarks (Kendall's tau=1.0, p=0.003), but sub-point differences resolve only at 7B and 8B, where seed variance is tighter. Code and analysis scripts are released.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG"
+    ]
+  },
+  "arxiv:2612.11742|caaa5fd1b26c8a84b09b1cdb5645a7240a427985|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Large Language Models (LLMs) deployed in real-world applications face prompts crafted to bypass their safety controls. Generative guardrails, such as LLM-based moderators and cloud moderation APIs, detect adversarial content but add hundreds of milliseconds per request and, in the cloud case, route user text to third parties. A compact sentence-embedding classifier avoids these costs, but where it succeeds and fails, and how many false alarms it raises, have not been measured. In this paper, we propose Reflex-Guard, a guardrail that combines jailbreak-aware preprocessing, a 33M-parameter BAAI General Embedding (BGE) encoder, and a lightweight binary classifier. The key idea is that harmful intent remains semantically detectable even when adversarial transformations change surface-level tokens, provided obfuscation such as Base64-encoded payloads is normalized before embedding. We train Reflex-Guard on 26,000 prompts drawn from five sources and evaluate it on 4,568 held-out prompts plus 220 adversarial samples, with all harmful test sources excluded from training. HistGradientBoosting reaches 95.9% recall at a 6.2% false-positive rate with 69.8 ms mean end-to-end latency. The source code and implementation details are publicly available at https://github.com/istiaque010/reflex_guard.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL",
+      "cs.AI"
+    ]
+  },
+  "arxiv:2612.11784|9a83ac2f563bb9825832e4ed19def5e4f4e2507a|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Cross-lingual deployment of large language models requires adapting task instructions across languages, potentially inducing instruction interpretation drift: the loss of constraints, required elements, and prohibitions despite high surface-level semantic similarity. Detecting drift is insufficient; effective deployment requires mechanisms to repair it. We introduce Specification-Guided Output Refinement (SGOR), which improves cross-lingual instruction compliance by operating directly on generated outputs. SGOR encodes instructions as structured specifications covering task type, constraints, required elements, prohibitions, output structure, and pragmatic requirements, including implicit organizational, audience, and cultural expectations. Given a target-language output, SGOR extracts the specification, assesses compliance, identifies gaps, and iteratively refines the output using Sequential Monte Carlo sampling over causally ordered stages. Rao-Blackwellisation, adaptive tempering, compliance-gap-informed proposals, and systematic resampling improve inference efficiency under limited particle budgets.\n  We evaluate SGOR against three controlled ablation baselines across five languages and three generator models. In matched-item comparisons using identical initial outputs, SGOR achieves the highest mean gain in instruction-following fidelity and the lowest variance. However, a simpler iterative baseline (DCI) remains competitive at approximately one-third of the cost. SGOR's advantage is concentrated in challenging cases involving low-quality initial outputs, multi-hop reasoning, and culturally grounded tasks. Moreover, achievable gains depend more on initial output quality than on the refinement strategy. These findings motivate quality-gated routing, reserving computationally expensive refinement for cases where it offers the greatest benefit.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL",
+      "cs.AI"
+    ]
+  },
+  "arxiv:2612.11863|89e0f09a44f5b58d33bc5769e9bbe3ecf19a9db5|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "We develop Attention Dynamics and Context Spectroscopy (ADCS), a quantitative theoretical framework that establishes contextual relationships among discrete tokens through attention dynamics and represents their evolution in a continuous frequency domain. Using complementary statistical and neural probes, we demonstrate that dataset characteristics can be quantitatively identified through their projections into probe-specific spectral response spaces. This formulation establishes a foundation for interpreting contextual information processing in large language models. We treat attention trajectories as the dynamical objects and construct normalized context line shapes from their accumulated phase response. The theory establishes continuity, order sensitivity, contraction, spectral overlap, mixture geometry, and multi-probe fingerprints. As a first application, four instruments (Bayesian, Pythia, SmolLM2, and SmolVLM) characterize 41 controlled conditions through 164 group spectra. The statistical reference distinguishes context count from statistical separation. On matched records, the probes reveal different spectral relationships among the same groups; controlled contrasts resolve statistical, textual, and visual characteristics. The measurements generalize dataset analysis from nominal diversity to complementary spectral maps. This foundation motivates context-focused LLM training, characteristic model fingerprints, and expert-resolved spectroscopy.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG",
+      "cs.AI"
+    ]
+  },
+  "arxiv:2612.11744|7fe613e4f5db11ae3a9e044027cce8a4e3fc2cdb|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Agents built on large language models (LLMs) handle almost every intermediate step by generating text, even when the step only requires a choice among a few options, such as which tool to call, whether the evidence suffices, or whether a drafted action is safe. Each such step pays for the generation and then parses the text back into a choice. We argue that steps of this kind are low-entropy decisions that one model can serve by scoring a list of options supplied at call time and returning a probability for each. We test this in medicine, where we identify nine recurring steps and introduce MedDecisionBench, 18 tracks (9,310 items) covering all nine, and compare Jev, a general discriminative decision model, with gpt-5.6-sol, a frontier generative LLM, over 18,620 decision calls. Jev is statistically equivalent to the LLM on four tracks (three evidence-relation tracks and one relevance track) and significantly ahead on a fifth. Across the 18 tracks it reaches a mean accuracy of 0.758 against 0.790, at a list-price cost 228 times lower and with latency more than ten times lower on every track. Two controls narrow where the advantage comes from: a 7B-parameter generative model reaches 0.641, and discriminative encoders reach 0.344 without training on the benchmark and 0.396 when trained on its other tracks. A confidence rule that passes low-confidence Jev decisions to the LLM makes no LLM calls on six tracks, where Jev alone matches or exceeds the LLM, and must pass a majority of decisions on six others (tool routing, the two abstention tracks, MedQA-USMLE, CARE-Bench, and DDXPlus-NextEvidence) before it recovers the LLM's accuracy. In a closed loop of 152 cases the rule cost 59% of the LLM-only API cost and 72% of its waiting time, with end-task success changing by -2.0 points (90% interval -6.9 to +3.0). The results support a division of labor: decision model first, LLM when necessary.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.MA主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL",
+      "cs.MA"
+    ]
+  },
+  "arxiv:2612.11983|51341ad7de58e5144dd88f90d48ca849ae6b320c|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Large language models (LLMs) can produce fluent answers that are factually unsupported, creating safety and reliability risks in scientific, educational, and decision-support settings. Existing hallucination detectors often depend on retrieval, repeated sampling, or external verification, increasing latency and deployment complexity. This paper tests whether factuality-relevant signals are already encoded in internal activations and can be read out with lightweight methods. We present a three-pillar multi-faceted empirical investigation --- predictive probing, exploratory neuron intervention analysis, and representational geometry --- using LLaMA-2-7B as a shared backbone across all three pillars. The predictive pillar trains compact MLP probes on final-layer summary features from LLaMA-2-7B (primary) and Qwen2.5-7B (secondary) on a combined 2,317-sample QA corpus. The LLaMA-2-7B detector reaches AUROC 0.8462 $\\pm$ 0.0082 (5-seed mean $\\pm$ std) under semantic-similarity pseudo-labels and retains AUROC 0.7731 on a held-out TruthfulQA native-label test split (full-subset pseudo-to-native gap 0.07), suggesting factuality-related signal beyond the single-reference pseudo-labeling oracle. The intervention pillar applies targeted LLaMA-2-7B neuron ablations, yielding exploratory evidence for depth-nonuniform ablation sensitivity concentrated at early and final layers. The geometric pillar finds a statistically above-chance but weak-to-moderate directional structure in LLaMA-2-7B final-layer embeddings (AUROC 0.624 $\\pm$ 0.032, permutation $p < 0.001$). Because all three pillars share LLaMA-2-7B, the observed cross-pillar alignment constitutes same-model convergent evidence under related but non-identical operationalizations, though dataset and label differences prevent a fully mechanistic interpretation.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI、cs.CL主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ]
+  },
+  "arxiv:2612.12168|d71d1f7d37863dace491c30b0aeede36cd840783|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Many engineering problems, such as quantum circuit compilation, require a program that solves unseen instances within a time limit. Program evolution with large language models (LLMs) can find such programs, but most existing frameworks have three limitations. First, they choose edits based on evaluation results, without measuring why a program falls short. Second, they keep new programs with higher mean scores even when the difference is not statistically significant. Third, they keep the same search strategy when progress stalls. We present LabEvolve, an evidence-driven framework organized like a research laboratory with three roles that base their decisions on diagnostic measurements and statistical tests. An LLM director plans next steps from measurements of the best programs. LLM researchers implement each idea and test it in their own experiments. A rule-based controller replaces a program only with one that passes a paired statistical test. When search stalls, the controller starts a paradigm round restricted to new algorithm types. It then runs a recombination round to combine programs that perform well on different instances. For evaluation, we introduce QCompileBench, a benchmark of 3,168 quantum compilation instances with verifiers, fixed train, validation, and test splits, reference results from classical tools, and an equal-cost protocol. We compare LabEvolve with ShinkaEvolve, GEPA, and AIRA-dojo, on four QCompileBench tasks and two classical tasks at equal cost. LabEvolve achieves the lowest mean test loss on four of the six tasks, with a statistically significant gain on three, and ranks second on the other two. It also obtains the largest reduction in test loss per submitted program on all six tasks. On online bin packing, LabEvolve reduces test loss by 58.7% relative to the start program, nearly twice the 30.1% reduction of the second-best framework, ShinkaEvolve.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.SE主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG",
+      "cs.SE"
+    ]
   }
 }
