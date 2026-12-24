@@ -1,0 +1,1022 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-24T01:25:45.477290Z",
+  "recommendation_date": "2026-12-24",
+  "timezone": "Asia/Taipei",
+  "source": [
+    "arxiv"
+  ],
+  "language": "zh-Hans",
+  "config": {
+    "categories": [
+      "cs.AI",
+      "cs.LG",
+      "cs.CL",
+      "cs.DB",
+      "cs.AR"
+    ],
+    "max_paper_num": 30,
+    "model": "gpt-5.4-mini"
+  },
+  "stats": {
+    "total_candidates": 346,
+    "recommended_count": 30,
+    "llm_summary_count": 0
+  },
+  "papers": [
+    {
+      "id": "arxiv:2612.36251",
+      "source": "arxiv",
+      "title": "LLM-PTP: A Transparent and Adaptive GPU+PIM Co-Design for LLM Inference",
+      "authors": [
+        "Gang Liu",
+        "Guizhe Zhang",
+        "Junyan Hu",
+        "Jianguo Chen",
+        "Lixin Duan"
+      ],
+      "abstract": "Large language model (LLM) inference exhibits strong phase asymmetry: prefill is largely compute-bound, whereas decoding is increasingly bottlenecked by memory-intensive KV-cache accesses. GPU+PIM heterogeneous architectures are a promising solution, but existing designs still suffer from costly GPU-side layout adaptation, static offloading decisions that fail to track runtime dynamics, and weak support for online data-layout maintenance. To address these limitations, we propose LLM-PTP, a GPU+PIM co-design for LLM inference with transparent address management. LLM-PTP introduces a SRAM+ATU-based translation layer that decouples GPU requests from PIM physical organization and eliminates explicit GPU-side data reorganization. It further combines a layer-wise runtime-corrected scheduler with an Active/Shadow dual-table mechanism to support adaptive operator placement and low-disruption online remapping. Evaluations on gem5 show that LLM-PTP improves end-to-end decoding performance over PAISE by up to $4.3\\%$ on GPT-2 and $4.0\\%$ on Llama2-7B, while substantially reducing PIM ingress adaptation overhead and incurring negligible average overhead for online remapping. These results demonstrate that LLM-PTP provides a practical and efficient GPU+PIM architecture for long-context LLM inference.",
+      "summary_zh": null,
+      "tldr": "Large language model (LLM) inference exhibits strong phase asymmetry: prefill is largely compute-bound, whereas decoding is increasingly bottlenecked by memory-intensive KV-cache accesses. GPU+PIM heterogeneous architectures are a promising solution, but existing designs still suffer from costly GPU-side layout adaptation, static offloading decisions that fail to track runtime dynamics, and weak support for online data-layout maintenance. To address these limitations, we propose LLM-PTP, a GPU+PIM co-design for LLM inference with transparent address management. LLM-PTP introduces a SRAM+ATU-based translation layer that decouples GPU requests from PIM physical organization and eliminates explicit GPU-side data reorganization. It further combines a layer-wise runtime-corrected scheduler with an Active/Shadow dual-table mechanism to support adaptive operator placement and low-disruption online remapping. Evaluations on gem5 show that LLM-PTP improves end-to-end decoding performance over PAISE by up to $4.3\\%$ on GPT-2 and $4.0\\%$ on Llama2-7B, while substantially reducing PIM ingress adaptation overhead and incurring negligible average overhead for online remapping. These results demonstrate that LLM-PTP provides a practical and efficient GPU+PIM architecture for long-context LLM inference.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AR主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 5.1835,
+      "published_at": "2026-12-22T04:23:04Z",
+      "updated_at": "2026-12-22T04:23:04Z",
+      "categories": [
+        "cs.AR"
+      ],
+      "keywords": [
+        "cs.AR"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36251v1",
+      "abs_url": "http://arxiv.org/abs/2612.36251v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.35756",
+      "source": "arxiv",
+      "title": "DemandKV: Learned Sparse Attention with Tiered KV Caching for LLM Serving",
+      "authors": [
+        "Chao Fei",
+        "Panos Kalnis"
+      ],
+      "abstract": "Multi-turn LLM applications such as coding agents, tool-use workflows, and document assistants accumulate large key-value (KV) caches that routinely overflow GPU HBM. Offloading full KV histories to host DRAM provides ample capacity, but dense attention stalls on much slower PCIe links. Sparse attention can decouple active BF16 KV residency and PCIe traffic from context length, yet existing sparse methods lose accuracy on real multi-turn, coding, and agent tasks. We present DemandKV, a serving system that unites learned sparse attention on frozen weights with demand-paged host-GPU KV caching. DemandKV retains the complete KV history in host DRAM and keeps only a compact 68 B per-KV-head routing index per token in GPU HBM (6.6%-13.3% of BF16 KV). To preserve full accuracy without fine-tuning the model, the router models token meaning apart from relative position, allocates larger budgets to sensitive layers, and restores unselected background tokens using a running value mean. As adjacent decode steps reuse most active tokens, a small HBM hot cache serves most reads locally; GPU kernels fetch the few missed pages directly from host DRAM in parallel with compute, and reuse existing host prefixes in place without bulk HBM reloads. On 4x H200 GPUs across 27B to 109B hybrid, MoE, and dense models, DemandKV matches Full-KV macro-average accuracy across all five benchmarks, lifts SLO-compliant request capacity by up to 1.81x over HBM-only engines, and delivers 1.23x-3.39x higher goodput than SGLang-HiCache (4.4x-36.4x over vLLM-Offload).",
+      "summary_zh": null,
+      "tldr": "Multi-turn LLM applications such as coding agents, tool-use workflows, and document assistants accumulate large key-value (KV) caches that routinely overflow GPU HBM. Offloading full KV histories to host DRAM provides ample capacity, but dense attention stalls on much slower PCIe links. Sparse attention can decouple active BF16 KV residency and PCIe traffic from context length, yet existing sparse methods lose accuracy on real multi-turn, coding, and agent tasks. We present DemandKV, a serving system that unites learned sparse attention on frozen weights with demand-paged host-GPU KV caching. DemandKV retains the complete KV history in host DRAM and keeps only a compact 68 B per-KV-head routing index per token in GPU HBM (6.6%-13.3% of BF16 KV). To preserve full accuracy without fine-tuning the model, the router models token meaning apart from relative position, allocates larger budgets to sensitive layers, and restores unselected background tokens using a running value mean. As adjacent decode steps reuse most active tokens, a small HBM hot cache serves most reads locally; GPU kernels fetch the few missed pages directly from host DRAM in parallel with compute, and reuse existing host prefixes in place without bulk HBM reloads. On 4x H200 GPUs across 27B to 109B hybrid, MoE, and dense models, DemandKV matches Full-KV macro-average accuracy across all five benchmarks, lifts SLO-compliant request capacity by up to 1.81x over HBM-only engines, and delivers 1.23x-3.39x higher goodput than SGLang-HiCache (4.4x-36.4x over vLLM-Offload).",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 5.1747,
+      "published_at": "2026-12-21T19:57:16Z",
+      "updated_at": "2026-12-21T19:57:16Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.35756v1",
+      "abs_url": "http://arxiv.org/abs/2612.35756v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36913",
+      "source": "arxiv",
+      "title": "VG-HBM: A Variable-Granularity High Bandwidth Memory for Heterogeneous Spatial Locality",
+      "authors": [
+        "Seungmin Baek",
+        "Hwayong Nam",
+        "Jumin Kim",
+        "Jung Ho Ahn"
+      ],
+      "abstract": "Contemporary large language models (LLMs) exhibit heterogeneous memory access patterns: bulk sequential transfers for model weights and variable, sparse accesses for key-value cache under emerging sparse attention mechanisms. This hybrid spatial locality exposes a fundamental drawback in fixed-granularity memory interfaces. Fine-grained interfaces (e.g., conventional HBM) incur high command/address (C/A) overhead and scheduling complexity during bulk transfers. By contrast, recent coarse-grained, row-level memory systems (e.g., RoMe) suffer from data overfetch and energy waste as spatial locality deteriorates.\n  To break this trade-off, we propose VG-HBM, a variable-granularity HBM architecture that combines column-level selectivity with a compact row-level command abstraction. VG-HBM dynamically chooses between full-row and range-based column-level accesses, scaling the transfer size from 128 B to 4 KB to match workload locality. This design nearly eliminates data overfetch during sparse accesses while preserving RoMe's low C/A pin budget and expanded peak bandwidth. Across DeepSeek-V3.2 and Llama 4 with token-, page-, and window-level sparse attention, VG-HBM improves end-to-end decode performance by 8.7-14.1% over an HBM4 baseline system while maintaining baseline-equivalent memory energy. While RoMe's performance gain drops to 0.5% and its memory energy consumption rises by 14.3% under token-sparse attention, VG-HBM achieves robust speedups and significant energy-delay-product reductions across all locality regimes with less than 0.1% logic-die area overhead.",
+      "summary_zh": null,
+      "tldr": "Contemporary large language models (LLMs) exhibit heterogeneous memory access patterns: bulk sequential transfers for model weights and variable, sparse accesses for key-value cache under emerging sparse attention mechanisms. This hybrid spatial locality exposes a fundamental drawback in fixed-granularity memory interfaces. Fine-grained interfaces (e.g., conventional HBM) incur high command/address (C/A) overhead and scheduling complexity during bulk transfers. By contrast, recent coarse-grained, row-level memory systems (e.g., RoMe) suffer from data overfetch and energy waste as spatial locality deteriorates.\n  To break this trade-off, we propose VG-HBM, a variable-granularity HBM architecture that combines column-level selectivity with a compact row-level command abstraction. VG-HBM dynamically chooses between full-row and range-based column-level accesses, scaling the transfer size from 128 B to 4 KB to match workload locality. This design nearly eliminates data overfetch during sparse accesses while preserving RoMe's low C/A pin budget and expanded peak bandwidth. Across DeepSeek-V3.2 and Llama 4 with token-, page-, and window-level sparse attention, VG-HBM improves end-to-end decode performance by 8.7-14.1% over an HBM4 baseline system while maintaining baseline-equivalent memory energy. While RoMe's performance gain drops to 0.5% and its memory energy consumption rises by 14.3% under token-sparse attention, VG-HBM achieves robust speedups and significant energy-delay-product reductions across all locality regimes with less than 0.1% logic-die area overhead.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AR主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 5.1639,
+      "published_at": "2026-12-22T12:28:34Z",
+      "updated_at": "2026-12-22T12:28:34Z",
+      "categories": [
+        "cs.AR"
+      ],
+      "keywords": [
+        "cs.AR"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36913v1",
+      "abs_url": "http://arxiv.org/abs/2612.36913v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.35550",
+      "source": "arxiv",
+      "title": "ReplayKV: Bounded-Replay Long-Context Serving with a Self-Built Index",
+      "authors": [
+        "Kareem Fareed"
+      ],
+      "abstract": "Long-context serving costs memory and compute proportional to context length, although for most queries only a small, query-dependent fraction of the context is relevant. We present ReplayKV, a serving architecture for evidence-shaped long-context workloads (retrieval, tracking, aggregation, multi-hop QA) in which the serving engine indexes its own token stream: one CPU pass computes per-block lexical statistics and looks up semantic tags from a 2.4 MB table distilled offline from an embedding model, so no neural network, vector store, or second model exists in the serving path. At query time, typed operators select a bounded working set of a few thousand tokens; the model attends only to those tokens, making GPU memory independent of context length. The claim is scoped to a better serving architecture for this workload class, not general reasoning over arbitrary long contexts. On official RULER at 128K tokens, ReplayKV scores 95.38 (Qwen2.5-7B), 98.46 (14B), and 100.0 (32B), exceeding dense full-context attention at every scale (by 15.5-27.4 points) and on a held-out family (Llama-3.1-8B: 95.38 vs. 76.36). From 1M to 8M tokens, quality remains 95.0-100.0 (n=5 per task) on a single A100 at a constant 33.4 GB, context lengths where dense attention cannot run on this hardware. Eviction baselines (SnapKV, StreamingLLM) retaining 50x more tokens score 19.1-26.4 on the same data, and an embedding-retrieval pipeline at matched replay budget trails end-to-end while requiring roughly 100x the index size and a second resident model. ReplayKV is implemented as a vLLM plugin and an engine-agnostic proxy for local inference engines. All benchmarks use official data generators; code, runners, configurations, and per-sample artifacts are available at https://github.com/KookiesNKareem/replaykv",
+      "summary_zh": null,
+      "tldr": "Long-context serving costs memory and compute proportional to context length, although for most queries only a small, query-dependent fraction of the context is relevant. We present ReplayKV, a serving architecture for evidence-shaped long-context workloads (retrieval, tracking, aggregation, multi-hop QA) in which the serving engine indexes its own token stream: one CPU pass computes per-block lexical statistics and looks up semantic tags from a 2.4 MB table distilled offline from an embedding model, so no neural network, vector store, or second model exists in the serving path. At query time, typed operators select a bounded working set of a few thousand tokens; the model attends only to those tokens, making GPU memory independent of context length. The claim is scoped to a better serving architecture for this workload class, not general reasoning over arbitrary long contexts. On official RULER at 128K tokens, ReplayKV scores 95.38 (Qwen2.5-7B), 98.46 (14B), and 100.0 (32B), exceeding dense full-context attention at every scale (by 15.5-27.4 points) and on a held-out family (Llama-3.1-8B: 95.38 vs. 76.36). From 1M to 8M tokens, quality remains 95.0-100.0 (n=5 per task) on a single A100 at a constant 33.4 GB, context lengths where dense attention cannot run on this hardware. Eviction baselines (SnapKV, StreamingLLM) retaining 50x more tokens score 19.1-26.4 on the same data, and an embedding-retrieval pipeline at matched replay budget trails end-to-end while requiring roughly 100x the index size and a second resident model. ReplayKV is implemented as a vLLM plugin and an engine-agnostic proxy for local inference engines. All benchmarks use official data generators; code, runners, configurations, and per-sample artifacts are available at https://github.com/KookiesNKareem/replaykv",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.DB、cs.LG主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 5.1419,
+      "published_at": "2026-06-10T20:25:38Z",
+      "updated_at": "2026-06-10T20:25:38Z",
+      "categories": [
+        "cs.DB",
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.DB",
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.35550v1",
+      "abs_url": "http://arxiv.org/abs/2612.35550v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.37607",
+      "source": "arxiv",
+      "title": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference",
+      "authors": [
+        "Hung-Chun Lin",
+        "Ching-Lun Tai",
+        "Cheng-Yeh Chen",
+        "Yuan-Hsiang Lu",
+        "Raghupathy Sivakumar"
+      ],
+      "abstract": "Multi-agent large language model (LLM) systems frequently process messages generated by other agents. When agents share a model, the sender's key-value (KV) cache can be transferred to avoid redundant prefilling, but the imported cache is context-dependent and may not match the receiver's context. Moreover, the receiver may need only part of the message during decoding. KV handoff therefore poses two receiver-side resource decisions: where to spend recomputation and which transferred entries to keep in memory. We present AttuneKV, the first KV handoff method to study how to efficiently bring both receiver time to first token (TTFT) and memory below dense prefill. AttuneKV forwards only the first receiver-side token after the message, before any recomputation. Its layerwise attention ranks message positions for recomputation, while the attention-output change induced by removing each entry ranks positions for retention. The same observation supports both decisions without forwarding the incoming message positions for selection or maintaining a persistent KV reference pool. At 12,288 incoming tokens, AttuneKV achieves a 2.92x TTFT speedup over dense prefill, 1.45x over RelayCaching, and 1.12x over CacheBlend. It also reduces KV-handoff memory by 2.0x relative to dense prefill, CacheBlend, and RelayCaching (0.75 vs. 1.50 GiB of message KV), and it avoids the persistent anchor pool of KVCOMM, which occupies about 24 GiB. On a long-message workload of about 10K input tokens, it reaches 76.95% accuracy against 77.10% for dense prefill, and across math problem solving, broad-domain knowledge evaluation, and code generation, the largest drop relative to dense prefill is 3.56 pp.",
+      "summary_zh": null,
+      "tldr": "Multi-agent large language model (LLM) systems frequently process messages generated by other agents. When agents share a model, the sender's key-value (KV) cache can be transferred to avoid redundant prefilling, but the imported cache is context-dependent and may not match the receiver's context. Moreover, the receiver may need only part of the message during decoding. KV handoff therefore poses two receiver-side resource decisions: where to spend recomputation and which transferred entries to keep in memory. We present AttuneKV, the first KV handoff method to study how to efficiently bring both receiver time to first token (TTFT) and memory below dense prefill. AttuneKV forwards only the first receiver-side token after the message, before any recomputation. Its layerwise attention ranks message positions for recomputation, while the attention-output change induced by removing each entry ranks positions for retention. The same observation supports both decisions without forwarding the incoming message positions for selection or maintaining a persistent KV reference pool. At 12,288 incoming tokens, AttuneKV achieves a 2.92x TTFT speedup over dense prefill, 1.45x over RelayCaching, and 1.12x over CacheBlend. It also reduces KV-handoff memory by 2.0x relative to dense prefill, CacheBlend, and RelayCaching (0.75 vs. 1.50 GiB of message KV), and it avoids the persistent anchor pool of KVCOMM, which occupies about 24 GiB. On a long-message workload of about 10K input tokens, it reaches 76.95% accuracy against 77.10% for dense prefill, and across math problem solving, broad-domain knowledge evaluation, and code generation, the largest drop relative to dense prefill is 3.56 pp.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI、cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.9801,
+      "published_at": "2026-12-22T18:01:23Z",
+      "updated_at": "2026-12-22T18:01:23Z",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.37607v1",
+      "abs_url": "http://arxiv.org/abs/2612.37607v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36106",
+      "source": "arxiv",
+      "title": "DiffuMamba-H-8B: Efficient Diffusion Language Modeling with a Hybrid State-Space Backbone",
+      "authors": [
+        "Vaibhav Singh",
+        "Pierre-André Noël",
+        "Torsten Scholak",
+        "Eugene Belilovsky",
+        "Oleksiy Ostapenko"
+      ],
+      "abstract": "Masked diffusion language models (MDLMs) can generate many tokens in parallel yet their decoding throughput is still limited. Vanilla MDLMs denoise the whole sequence at every step precluding the use of exact KV-cache. Block diffusion language models (BDLMs) enable exact caching but with full attention cache memory grows linearly with sequence length, thus limiting throughput. We present DiffuMamba-H-8B, a hybrid BDLM trained from scratch that combines state-space and attention layers to address both limitations without sacrificing quality. Most layers maintain a fixed-size recurrent state, and the training objective supervises all blocks in a single forward pass. Under a common evaluation protocol, DiffuMamba-H-8B outperforms LLaDA-8B-Base on most benchmarks using fewer than half as many training tokens. After supervised fine-tuning, it surpasses LLaDA-8B-Instruct on all instruction-following, math, and code benchmarks. As generation length increases, DiffuMamba-H-8B sustains high throughput, while full-attention diffusion models experience substantial slowdowns or run out of memory. With confidence-based parallel decoding at the same confidence threshold it answers GSM8K $4.8\\times$ faster than LLaDA-8B and $2.5\\times$ faster than LLaDA with the Fast-dLLM cache, while being more accurate than both. These results show that hybrid block diffusion is a practical path to fast, exact-cache diffusion language models.",
+      "summary_zh": null,
+      "tldr": "Masked diffusion language models (MDLMs) can generate many tokens in parallel yet their decoding throughput is still limited. Vanilla MDLMs denoise the whole sequence at every step precluding the use of exact KV-cache. Block diffusion language models (BDLMs) enable exact caching but with full attention cache memory grows linearly with sequence length, thus limiting throughput. We present DiffuMamba-H-8B, a hybrid BDLM trained from scratch that combines state-space and attention layers to address both limitations without sacrificing quality. Most layers maintain a fixed-size recurrent state, and the training objective supervises all blocks in a single forward pass. Under a common evaluation protocol, DiffuMamba-H-8B outperforms LLaDA-8B-Base on most benchmarks using fewer than half as many training tokens. After supervised fine-tuning, it surpasses LLaDA-8B-Instruct on all instruction-following, math, and code benchmarks. As generation length increases, DiffuMamba-H-8B sustains high throughput, while full-attention diffusion models experience substantial slowdowns or run out of memory. With confidence-based parallel decoding at the same confidence threshold it answers GSM8K $4.8\\times$ faster than LLaDA-8B and $2.5\\times$ faster than LLaDA with the Fast-dLLM cache, while being more accurate than both. These results show that hybrid block diffusion is a practical path to fast, exact-cache diffusion language models.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.9748,
+      "published_at": "2026-12-22T01:44:53Z",
+      "updated_at": "2026-12-22T01:44:53Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36106v1",
+      "abs_url": "http://arxiv.org/abs/2612.36106v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.35933",
+      "source": "arxiv",
+      "title": "Duet: Harmonizing Compute and Memory Demands for LLM Decoding",
+      "authors": [
+        "Cong Guo",
+        "Xuanzeng Song",
+        "Bowen Duan",
+        "Haoxuan Shan",
+        "Chiyue Wei",
+        "Yuzhe Fu",
+        "Adnan Aziz",
+        "Hai Li",
+        "Yiran Chen"
+      ],
+      "abstract": "The autoregressive decoding phase dominates the cost of serving large language models, and production systems execute it under continuous batching and prefill-decoding disaggregation. In this setting, the operators of a transformer block respond to batching in opposite ways. The shared-weight fully connected (FC) layers share weights across requests and become compute-bound as the batch grows, while the private-KV attention operators stream a KV cache that is private to each request and remain memory-bound regardless of batch size. Executed sequentially, each class leaves idle exactly the resource the other needs. Current designs answer this by assigning the two classes to separate specialized devices, but resources cannot be shared across devices, so each must be provisioned for the peak demand of its own class. We present Duet, a hardware-software co-design that serves both classes on a single array. Duet introduces a fissionable systolic array, whose row-wise fission lines partition the array into fragments matched to the batched GEMMs of the FC layers and the per-request GEMVs of the attention operators; an inner-block pipeline, which decomposes a transformer block into four stages so that the two classes of different micro-batches overlap on one core; and a co-design exploration that searches the fission-line placement jointly with the schedule, attaining near-flexible performance with roughly one fifth of the lines. The execution time of a block thus shifts from the sum of the two stages toward their maximum, a gain drawn entirely from the compute and bandwidth bubbles that sequential execution leaves behind. Across four LLMs, Duet achieves average speedups of 13.29x over a systolic array and 1.73x over SAGAR, while reducing energy by 70.25% and 25.99% respectively. On a production serving trace, it further lowers the mean per-token latency by 12.5x over SAGAR.",
+      "summary_zh": null,
+      "tldr": "The autoregressive decoding phase dominates the cost of serving large language models, and production systems execute it under continuous batching and prefill-decoding disaggregation. In this setting, the operators of a transformer block respond to batching in opposite ways. The shared-weight fully connected (FC) layers share weights across requests and become compute-bound as the batch grows, while the private-KV attention operators stream a KV cache that is private to each request and remain memory-bound regardless of batch size. Executed sequentially, each class leaves idle exactly the resource the other needs. Current designs answer this by assigning the two classes to separate specialized devices, but resources cannot be shared across devices, so each must be provisioned for the peak demand of its own class. We present Duet, a hardware-software co-design that serves both classes on a single array. Duet introduces a fissionable systolic array, whose row-wise fission lines partition the array into fragments matched to the batched GEMMs of the FC layers and the per-request GEMVs of the attention operators; an inner-block pipeline, which decomposes a transformer block into four stages so that the two classes of different micro-batches overlap on one core; and a co-design exploration that searches the fission-line placement jointly with the schedule, attaining near-flexible performance with roughly one fifth of the lines. The execution time of a block thus shifts from the sum of the two stages toward their maximum, a gain drawn entirely from the compute and bandwidth bubbles that sequential execution leaves behind. Across four LLMs, Duet achieves average speedups of 13.29x over a systolic array and 1.73x over SAGAR, while reducing energy by 70.25% and 25.99% respectively. On a production serving trace, it further lowers the mean per-token latency by 12.5x over SAGAR.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AR、cs.DC主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.9455,
+      "published_at": "2026-12-21T22:13:16Z",
+      "updated_at": "2026-12-21T22:13:16Z",
+      "categories": [
+        "cs.AR",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.AR",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.35933v1",
+      "abs_url": "http://arxiv.org/abs/2612.35933v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36110",
+      "source": "arxiv",
+      "title": "Agentic Optimization for Hardware-Aware Large Language Model Compression",
+      "authors": [
+        "Yingbing Huang",
+        "Tharun Adithya Srikrishnan",
+        "Steven K. Reinhardt",
+        "Deming Chen"
+      ],
+      "abstract": "Large language model (LLM) compression policies can combine weight quantization, low-rank key-value (KV) representations, and sparse attention. These choices affect both model quality and inference efficiency, with trade-offs that vary across models, workloads, and deployment objectives. We present Agentic Compression Optimizer (ACO) for joint weight and attention compression. ACO uses LLM guidance to decide where to search next based on measured feedback, then deterministically selects a compression policy that satisfies the compatibility constraints. Because the planner chooses directions rather than configuration values, its actions do not grow with the search space. To support different compression methods and workloads, we encode their available settings, compatibility constraints, and evaluation backends in a shared registry. As a case study, we combine weight quantization and low-rank KV compression with BLASST sparse attention.\n  We evaluate ACO against exhaustively measured oracles for Qwen3-8B, Llama-3-8B, and GPT-OSS-20B at 8K and 32K, charging every method only for distinct policy evaluations. In the primary Qwen3-8B study, ACO recovers all four Pareto-optimal policies in every run, using 19% of the GPU time needed to measure the full domain. Across five model and context settings, it finds more feasible and near-optimal policies than multi-objective Bayesian optimization (MOTPE) and LLM optimization by prompting (OPRO). Evaluating four policies per LLM call reduces planner calls and tokens by 75% without reducing recovery. For GPT-OSS-20B at 32K, the selected policy reduces prefill latency by 29.9% while satisfying the held-out accuracy constraint.",
+      "summary_zh": null,
+      "tldr": "Large language model (LLM) compression policies can combine weight quantization, low-rank key-value (KV) representations, and sparse attention. These choices affect both model quality and inference efficiency, with trade-offs that vary across models, workloads, and deployment objectives. We present Agentic Compression Optimizer (ACO) for joint weight and attention compression. ACO uses LLM guidance to decide where to search next based on measured feedback, then deterministically selects a compression policy that satisfies the compatibility constraints. Because the planner chooses directions rather than configuration values, its actions do not grow with the search space. To support different compression methods and workloads, we encode their available settings, compatibility constraints, and evaluation backends in a shared registry. As a case study, we combine weight quantization and low-rank KV compression with BLASST sparse attention.\n  We evaluate ACO against exhaustively measured oracles for Qwen3-8B, Llama-3-8B, and GPT-OSS-20B at 8K and 32K, charging every method only for distinct policy evaluations. In the primary Qwen3-8B study, ACO recovers all four Pareto-optimal policies in every run, using 19% of the GPU time needed to measure the full domain. Across five model and context settings, it finds more feasible and near-optimal policies than multi-objective Bayesian optimization (MOTPE) and LLM optimization by prompting (OPRO). Evaluating four policies per LLM call reduces planner calls and tokens by 75% without reducing recovery. For GPT-OSS-20B at 32K, the selected policy reduces prefill latency by 29.9% while satisfying the held-out accuracy constraint.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI、cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.8106,
+      "published_at": "2026-12-22T01:47:19Z",
+      "updated_at": "2026-12-22T01:47:19Z",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36110v1",
+      "abs_url": "http://arxiv.org/abs/2612.36110v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.35772",
+      "source": "arxiv",
+      "title": "2DSD: Two-Dimensional Speculative Decoding for Looped Language Models",
+      "authors": [
+        "Minseo Kim",
+        "Arnav Chavan",
+        "Minhyuk Seo",
+        "Yuezhou Hu",
+        "Minjae Lee",
+        "Wonjun Kang",
+        "Michael W. Mahoney",
+        "Kurt Keutzer",
+        "Coleman Hooper",
+        "Amir Gholami"
+      ],
+      "abstract": "Looped language models (LMs) increase effective depth without increasing parameter count, but decoding latency and KV cache memory scale linearly with the number of loops. Speculative Decoding (SD) drafts tokens cheaply along the token dimension and verifies them in parallel using the target LM. Looped LMs, however, expose two axes of speculation, tokens and depth. We exploit this fact and propose 2DSD, a two-dimensional SD method designed for looped LMs. It combines block drafting at early-loop readouts with overlapping loop execution while preserving the model's greedy outputs and sampling distribution. To further improve throughput, we integrate last-loop KV cache sharing to reduce KV cache read traffic, applying lightweight self-distillation where needed to maintain model quality. Across different looped LMs, 2DSD achieves geometric mean throughput speedups of up to 7.6x for greedy decoding and 5.5x for sampling over native AR. 2DSD sustains speculation gains at long context and across hardware platforms, and reduces KV cache storage while preserving model quality. Overall, 2DSD solves two critical issues in looped LMs (KV cache memory and low throughput) and makes effective-depth scaling at a fixed parameter count practical for inference.",
+      "summary_zh": null,
+      "tldr": "Looped language models (LMs) increase effective depth without increasing parameter count, but decoding latency and KV cache memory scale linearly with the number of loops. Speculative Decoding (SD) drafts tokens cheaply along the token dimension and verifies them in parallel using the target LM. Looped LMs, however, expose two axes of speculation, tokens and depth. We exploit this fact and propose 2DSD, a two-dimensional SD method designed for looped LMs. It combines block drafting at early-loop readouts with overlapping loop execution while preserving the model's greedy outputs and sampling distribution. To further improve throughput, we integrate last-loop KV cache sharing to reduce KV cache read traffic, applying lightweight self-distillation where needed to maintain model quality. Across different looped LMs, 2DSD achieves geometric mean throughput speedups of up to 7.6x for greedy decoding and 5.5x for sampling over native AR. 2DSD sustains speculation gains at long context and across hardware platforms, and reduces KV cache storage while preserving model quality. Overall, 2DSD solves two critical issues in looped LMs (KV cache memory and low throughput) and makes effective-depth scaling at a fixed parameter count practical for inference.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.6179,
+      "published_at": "2026-11-19T18:59:31Z",
+      "updated_at": "2026-11-19T18:59:31Z",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.35772v1",
+      "abs_url": "http://arxiv.org/abs/2612.35772v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36580",
+      "source": "arxiv",
+      "title": "OmniZPD: Token Compression via Policy Optimization and Self-Distillation for Omni-Modal Reasoning",
+      "authors": [
+        "Naiming Liu",
+        "Zhiheng Wu",
+        "Weixiang Xu",
+        "Tong Wang",
+        "Bowen Liu",
+        "Pengpeng Shao",
+        "Ying Ma"
+      ],
+      "abstract": "Omni-modal large language models (OmniLLMs) suffer from high inference costs due to dense audio-visual token redundancy. Existing token compression methods often discard reasoning-critical evidence, as sparse final-answer rewards fail to supervise intermediate thinking processes. We propose \\textbf{OmniZPD}, an efficient compression framework integrating policy optimization and self-distillation. OmniZPD features a unified, ratio-conditioned selector that jointly evaluates audio-visual token importance based on queries, compression budgets, and local cross-modal contexts. Keeping the backbone frozen, we optimize the selector using a bounded reward that combines task correctness with self-distillation feedback, enforcing consistent reasoning predictions between full and compressed inputs. At inference, a single trained selector deterministically prunes tokens and flexibly adapts to varying retention budgets without retraining. Experiments across multiple omni-modal reasoning benchmarks show that OmniZPD significantly outperforms existing baselines, achieving a 2.79x prefill speedup while retaining 91.8\\% of the full-input accuracy with merely 20\\% of audio-visual tokens.",
+      "summary_zh": null,
+      "tldr": "Omni-modal large language models (OmniLLMs) suffer from high inference costs due to dense audio-visual token redundancy. Existing token compression methods often discard reasoning-critical evidence, as sparse final-answer rewards fail to supervise intermediate thinking processes. We propose \\textbf{OmniZPD}, an efficient compression framework integrating policy optimization and self-distillation. OmniZPD features a unified, ratio-conditioned selector that jointly evaluates audio-visual token importance based on queries, compression budgets, and local cross-modal contexts. Keeping the backbone frozen, we optimize the selector using a bounded reward that combines task correctness with self-distillation feedback, enforcing consistent reasoning predictions between full and compressed inputs. At inference, a single trained selector deterministically prunes tokens and flexibly adapts to varying retention budgets without retraining. Experiments across multiple omni-modal reasoning benchmarks show that OmniZPD significantly outperforms existing baselines, achieving a 2.79x prefill speedup while retaining 91.8\\% of the full-input accuracy with merely 20\\% of audio-visual tokens.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.5774,
+      "published_at": "2026-12-22T08:58:50Z",
+      "updated_at": "2026-12-22T08:58:50Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36580v1",
+      "abs_url": "http://arxiv.org/abs/2612.36580v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36911",
+      "source": "arxiv",
+      "title": "KV Revisit --- Write Less, Reuse More on Multi-User Ascend Appliances",
+      "authors": [
+        "Ya Zhang",
+        "Junyi Zhang",
+        "Yangming Xu"
+      ],
+      "abstract": "On a multi-user agent appliance, the LLM inference engine must handle peak demand within each server's fixed HBM and DRAM budget. For each prompt, the baseline CPU offloading policy writes all complete key--value (KV) blocks missing from host DRAM, regardless of when the session may return. When sessions compete for space in a full cache, the engine evicts the least recently used eligible blocks. One session's writes can thus displace a prefix another session needs sooner, forcing recomputation. To reduce such evictions, we propose KV Revisit, a session-aware write admission policy. Under DRAM pressure, it bases write admission on the number of prompt blocks observed across the pool during a session's last pause. In high-contention replays, KV Revisit reduced DRAM writes by 57.57\\% and prefill tokens by 17.50\\% relative to the baseline. In hardware tests, the largest P95 reductions were 19.50\\% for time to first token, 9.18\\% for time per output token, and 18.75\\% for end-to-end latency.",
+      "summary_zh": null,
+      "tldr": "On a multi-user agent appliance, the LLM inference engine must handle peak demand within each server's fixed HBM and DRAM budget. For each prompt, the baseline CPU offloading policy writes all complete key--value (KV) blocks missing from host DRAM, regardless of when the session may return. When sessions compete for space in a full cache, the engine evicts the least recently used eligible blocks. One session's writes can thus displace a prefix another session needs sooner, forcing recomputation. To reduce such evictions, we propose KV Revisit, a session-aware write admission policy. Under DRAM pressure, it bases write admission on the number of prompt blocks observed across the pool during a session's last pause. In high-contention replays, KV Revisit reduced DRAM writes by 57.57\\% and prefill tokens by 17.50\\% relative to the baseline. In hardware tests, the largest P95 reductions were 19.50\\% for time to first token, 9.18\\% for time per output token, and 18.75\\% for end-to-end latency.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.5507,
+      "published_at": "2026-12-22T12:28:03Z",
+      "updated_at": "2026-12-22T12:28:03Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36911v1",
+      "abs_url": "http://arxiv.org/abs/2612.36911v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36450",
+      "source": "arxiv",
+      "title": "SFFS: Sparse FlashAttention with FP8 Softmax",
+      "authors": [
+        "Hui Dong",
+        "Haowei Wen",
+        "Yanzhao Li",
+        "Zhiyuan Zhang",
+        "Mingen Zheng",
+        "Hui Wang"
+      ],
+      "abstract": "Faster matrix multiplication has exposed softmax exponentiation as a bottleneck in long-context attention. From NVIDIA H100 to B200, peak BF16 matrix throughput doubled per streaming multiprocessor per cycle, while exponential throughput stayed constant. Blackwell Ultra and Rubin address this imbalance by increasing exponential throughput. We ask a complementary question: which scores need an exponential at all? We introduce SFFS, Sparse FlashAttention with FP8 Softmax. SFFS sets an entry of the unnormalized softmax matrix P to zero when its score falls below a cutoff relative to the running row maximum. It evaluates the remaining exponentials with FP8 inputs and outputs. The same test identifies entire blocks that can be skipped in the product of P and the value matrix V (PV). In numerical emulation across three Qwen models and three multiple-choice benchmarks, mean accuracy falls by 0.72 percentage points relative to an FP16 softmax reference. At 32K tokens, Qwen3-4B recovers 98.7% of target words on RULER's Common Words Extraction task, compared with 99.3% for the reference. In a separate prefill analysis at this length, SFFS can skip 92.6% of score exponentials and 40.2% of eligible PV blocks.",
+      "summary_zh": null,
+      "tldr": "Faster matrix multiplication has exposed softmax exponentiation as a bottleneck in long-context attention. From NVIDIA H100 to B200, peak BF16 matrix throughput doubled per streaming multiprocessor per cycle, while exponential throughput stayed constant. Blackwell Ultra and Rubin address this imbalance by increasing exponential throughput. We ask a complementary question: which scores need an exponential at all? We introduce SFFS, Sparse FlashAttention with FP8 Softmax. SFFS sets an entry of the unnormalized softmax matrix P to zero when its score falls below a cutoff relative to the running row maximum. It evaluates the remaining exponentials with FP8 inputs and outputs. The same test identifies entire blocks that can be skipped in the product of P and the value matrix V (PV). In numerical emulation across three Qwen models and three multiple-choice benchmarks, mean accuracy falls by 0.72 percentage points relative to an FP16 softmax reference. At 32K tokens, Qwen3-4B recovers 98.7% of target words on RULER's Common Words Extraction task, compared with 99.3% for the reference. In a separate prefill analysis at this length, SFFS can skip 92.6% of score exponentials and 40.2% of eligible PV blocks.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AR、cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.5407,
+      "published_at": "2026-12-22T07:31:08Z",
+      "updated_at": "2026-12-22T07:31:08Z",
+      "categories": [
+        "cs.AR",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.AR",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36450v1",
+      "abs_url": "http://arxiv.org/abs/2612.36450v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36074",
+      "source": "arxiv",
+      "title": "BridgeChain: Online Bridge-Evidence Recovery for Constant-Budget KV Cache Compression",
+      "authors": [
+        "Jinhua Cui",
+        "Sitong Wang",
+        "Shiqiang Nie",
+        "Song Liu",
+        "Debin Liu",
+        "Laurence T. Yang"
+      ],
+      "abstract": "Query-aware key-value (KV) cache compression evicts prefix tokens using direct attention from a trailing observation window, and often discards downstream bridge evidence that shares weak direct attention with the question in multi-hop reasoning. This paper proposes BridgeChain, a training-free online recovery method with zero extra forward passes and a fixed retained-prompt KV budget. Because streaming attention already produces the row-wise causal log-sum-exp (LSE), BridgeChain buffers these statistics on a compact set of probed layers and reconstructs arbitrary attention columns on demand in linear memory. Guided by anchor saliency at the prompt tail, BridgeChain sets a per-head replacement quota, traces linked clauses forward and backward while suppressing diffuse template interference, and swaps low-score base slots one-to-one without overwriting retained on-chain evidence. Across three models and four compressors, BridgeChain raises 16K five-hop entity recall by 9.66 percentage points and unseen LONGCODEU DRA identifier F1 by 9.05 percentage points on average. BridgeChain preserves general long-context accuracy while adding 3.30% time-to-first-token overhead at 16K.",
+      "summary_zh": null,
+      "tldr": "Query-aware key-value (KV) cache compression evicts prefix tokens using direct attention from a trailing observation window, and often discards downstream bridge evidence that shares weak direct attention with the question in multi-hop reasoning. This paper proposes BridgeChain, a training-free online recovery method with zero extra forward passes and a fixed retained-prompt KV budget. Because streaming attention already produces the row-wise causal log-sum-exp (LSE), BridgeChain buffers these statistics on a compact set of probed layers and reconstructs arbitrary attention columns on demand in linear memory. Guided by anchor saliency at the prompt tail, BridgeChain sets a per-head replacement quota, traces linked clauses forward and backward while suppressing diffuse template interference, and swaps low-score base slots one-to-one without overwriting retained on-chain evidence. Across three models and four compressors, BridgeChain raises 16K five-hop entity recall by 9.66 percentage points and unseen LONGCODEU DRA identifier F1 by 9.05 percentage points on average. BridgeChain preserves general long-context accuracy while adding 3.30% time-to-first-token overhead at 16K.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.5169,
+      "published_at": "2026-12-22T01:05:51Z",
+      "updated_at": "2026-12-22T01:05:51Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36074v1",
+      "abs_url": "http://arxiv.org/abs/2612.36074v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36000",
+      "source": "arxiv",
+      "title": "Residual Stream Expansion in Practice: Costs, Trade-offs, and Embedding Skip Connections",
+      "authors": [
+        "Natalie Abreu",
+        "Artidoro Pagnoni",
+        "Maryam Fazel-Zarandi",
+        "Mike Lewis",
+        "Shruti Bhosale",
+        "Sujan Gonugondla",
+        "Shashank Rajput"
+      ],
+      "abstract": "Recent methods such as Hyper-Connections, Attention Residuals, and Gated Residuals expand the transformer residual stream with additional capacity or explicit access to earlier layers and improve model quality. However, they add memory, memory-traffic, or compute overhead that grows with the added capacity, and keeping it low often requires substantial kernel and infrastructure engineering. We compare mHC, Block AttnRes, and Gated Residuals under a common setup, scaling models from 300M to 6B parameters, and discuss the practical trade-offs of each. In addition, we study Embedding Skip Connections (ESC), which add the normalized token embedding to every layer through one learned scalar per layer, motivated by the observation in each of the original papers that the learned connections make substantial use of the token embedding or early-layer outputs. ESC takes a few lines of code and adds negligible overhead, and on its own matches the baseline with about 11% fewer training FLOPs. It also lets residual stream expansion reach the same quality at lower computational cost: two-stream mHC with ESC matches four-stream mHC with about half the step-time overhead and 40% less memory overhead, and can similarly be composed with Gated and Attention Residuals respectively.",
+      "summary_zh": null,
+      "tldr": "Recent methods such as Hyper-Connections, Attention Residuals, and Gated Residuals expand the transformer residual stream with additional capacity or explicit access to earlier layers and improve model quality. However, they add memory, memory-traffic, or compute overhead that grows with the added capacity, and keeping it low often requires substantial kernel and infrastructure engineering. We compare mHC, Block AttnRes, and Gated Residuals under a common setup, scaling models from 300M to 6B parameters, and discuss the practical trade-offs of each. In addition, we study Embedding Skip Connections (ESC), which add the normalized token embedding to every layer through one learned scalar per layer, motivated by the observation in each of the original papers that the learned connections make substantial use of the token embedding or early-layer outputs. ESC takes a few lines of code and adds negligible overhead, and on its own matches the baseline with about 11% fewer training FLOPs. It also lets residual stream expansion reach the same quality at lower computational cost: two-stream mHC with ESC matches four-stream mHC with about half the step-time overhead and 40% less memory overhead, and can similarly be composed with Gated and Attention Residuals respectively.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.4293,
+      "published_at": "2026-12-21T23:22:03Z",
+      "updated_at": "2026-12-21T23:22:03Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36000v1",
+      "abs_url": "http://arxiv.org/abs/2612.36000v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36316",
+      "source": "arxiv",
+      "title": "AquaPIC: Boosting On-device LLM Quantization via Prefetching Input-wise Compensation",
+      "authors": [
+        "Sangwoo Kwon",
+        "Seojune Lee",
+        "Juyoung Kim",
+        "Seung Yul Lee",
+        "Jae W. Lee"
+      ],
+      "abstract": "Post-training quantization (PTQ) enables efficient local LLM inference, but aggressive quantization can substantially degrade accuracy. Recovering this lost accuracy typically requires additional correction data, but the gains are constrained by limited device memory budget. Prefetching correction data from second-tier memory can overcome this capacity limit, yet limited transfer bandwidth constrains their size, making compact low-rank compensation particularly suitable for this setting. We introduce input-partition-wise compensation (IPC), which exploits additional second-tier capacity by storing specialized low-rank compensators for different input regions without increasing the amount of data fetched per input. Building on IPC, AquaPIC combines output-error-aligned clustering, shared block-level partitions, and a lightweight residual-based partition estimator to select and prefetch compensators while the preceding block executes. Across two LLMs and two quantization methods, AquaPIC improves zero-shot accuracy under 2-bit quantization by 6.8 percentage points on average over the strongest same-rank baselines, while incurring only 2.26% average latency overhead across discrete GPU and unified memory setups.",
+      "summary_zh": null,
+      "tldr": "Post-training quantization (PTQ) enables efficient local LLM inference, but aggressive quantization can substantially degrade accuracy. Recovering this lost accuracy typically requires additional correction data, but the gains are constrained by limited device memory budget. Prefetching correction data from second-tier memory can overcome this capacity limit, yet limited transfer bandwidth constrains their size, making compact low-rank compensation particularly suitable for this setting. We introduce input-partition-wise compensation (IPC), which exploits additional second-tier capacity by storing specialized low-rank compensators for different input regions without increasing the amount of data fetched per input. Building on IPC, AquaPIC combines output-error-aligned clustering, shared block-level partitions, and a lightweight residual-based partition estimator to select and prefetch compensators while the preceding block executes. Across two LLMs and two quantization methods, AquaPIC improves zero-shot accuracy under 2-bit quantization by 6.8 percentage points on average over the strongest same-rank baselines, while incurring only 2.26% average latency overhead across discrete GPU and unified memory setups.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.4244,
+      "published_at": "2026-12-22T05:28:14Z",
+      "updated_at": "2026-12-22T05:28:14Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36316v1",
+      "abs_url": "http://arxiv.org/abs/2612.36316v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36109",
+      "source": "arxiv",
+      "title": "CoverPipe: A New Communication Protocol for Low-Bandwidth Pipeline Parallelism",
+      "authors": [
+        "Hyunji Jung",
+        "Jinseok Chung",
+        "Namhoon Lee"
+      ],
+      "abstract": "Pipeline parallelism partitions large models across multiple accelerators to overcome single-device memory limits, but inter-stage communication poses a severe bottleneck under bandwidth-constrained networks. While recent extreme compression techniques show promise in reducing communication volume, we uncover a fundamental structural limitation: they project representations into a static, data-oblivious subspace, which severely restricts representational capacity and starves orthogonal latent dimensions of gradient updates. We formalize this failure mode under a unified analytical framework, demonstrating both theoretically and empirically that fixed projections impair model trainability. To address this issue, we propose CoverPipe, a new pipeline-parallel training scheme based on input-adaptive sparsification. CoverPipe dynamically preserves salient features per sample on the critical path, while asynchronously transmitting residual components during idle communication windows to restore full representational capacity and gradient flow. Comprehensive evaluations on standard and MoE Transformer workloads across 60-500 Mbps networks demonstrate that CoverPipe outperforms both uncompressed and compressed baselines in wall-clock convergence while maintaining high throughput. Under Chinchilla-optimal training budgets, CoverPipe consistently outperforms existing compression methods across compression ratios from 8x to 128x, demonstrating robust long-horizon optimization. Experiments on models up to 1B parameters further confirm the robustness of CoverPipe, establishing it as an effective and practical solution for pipeline parallelism over commodity networks.",
+      "summary_zh": null,
+      "tldr": "Pipeline parallelism partitions large models across multiple accelerators to overcome single-device memory limits, but inter-stage communication poses a severe bottleneck under bandwidth-constrained networks. While recent extreme compression techniques show promise in reducing communication volume, we uncover a fundamental structural limitation: they project representations into a static, data-oblivious subspace, which severely restricts representational capacity and starves orthogonal latent dimensions of gradient updates. We formalize this failure mode under a unified analytical framework, demonstrating both theoretically and empirically that fixed projections impair model trainability. To address this issue, we propose CoverPipe, a new pipeline-parallel training scheme based on input-adaptive sparsification. CoverPipe dynamically preserves salient features per sample on the critical path, while asynchronously transmitting residual components during idle communication windows to restore full representational capacity and gradient flow. Comprehensive evaluations on standard and MoE Transformer workloads across 60-500 Mbps networks demonstrate that CoverPipe outperforms both uncompressed and compressed baselines in wall-clock convergence while maintaining high throughput. Under Chinchilla-optimal training budgets, CoverPipe consistently outperforms existing compression methods across compression ratios from 8x to 128x, demonstrating robust long-horizon optimization. Experiments on models up to 1B parameters further confirm the robustness of CoverPipe, establishing it as an effective and practical solution for pipeline parallelism over commodity networks.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.3729,
+      "published_at": "2026-12-22T01:46:00Z",
+      "updated_at": "2026-12-22T01:46:00Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.DC"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.AI",
+        "cs.DC"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36109v1",
+      "abs_url": "http://arxiv.org/abs/2612.36109v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36559",
+      "source": "arxiv",
+      "title": "Who Modulates Verbatim Memorization? Identifying One Single Neuron to Reduce It yet Preserve LLM Capability",
+      "authors": [
+        "Zeyu Zhang",
+        "Yutong Ke",
+        "Yansu Wang",
+        "Weiwei Liu",
+        "Kaizhu Huang"
+      ],
+      "abstract": "Large language models (LLMs) have demonstrated remarkable progress in various domains, but their increasing capabilities have also introduced various safety concerns. One such concern is verbatim memorization, which can lead to serious risks of privacy and copyright problems. Although previous studies have investigated the mechanisms underlying verbatim memorization and proposed corresponding mitigation strategies, methodological limitations have led prior studies to focus primarily on attention-related components, which in turn has motivated mitigation strategies that can induce excessive repetitive text generation. In this work, we revisit verbatim memorization from the perspective of FFN neurons using a mechanistic interpretability approach. We propose \"V-NERVE\", a novel framework that systematically identifies a single neuron called V-Neuron. Intervening on this single neuron is sufficient to substantially reduce the degree of verbatim memorization in model outputs across semantically distinct datasets, while also controlling repetitive text generation and preserving LLM capability. While reducing verbatim memorization by over 70% across five models, our method increases LAMBADA perplexity by only 9.6% on average, 4 times lower than 37.9% given by existing SOTA attention-based intervention, and generates 2-5 times fewer repetitive tokens across datasets.",
+      "summary_zh": null,
+      "tldr": "Large language models (LLMs) have demonstrated remarkable progress in various domains, but their increasing capabilities have also introduced various safety concerns. One such concern is verbatim memorization, which can lead to serious risks of privacy and copyright problems. Although previous studies have investigated the mechanisms underlying verbatim memorization and proposed corresponding mitigation strategies, methodological limitations have led prior studies to focus primarily on attention-related components, which in turn has motivated mitigation strategies that can induce excessive repetitive text generation. In this work, we revisit verbatim memorization from the perspective of FFN neurons using a mechanistic interpretability approach. We propose \"V-NERVE\", a novel framework that systematically identifies a single neuron called V-Neuron. Intervening on this single neuron is sufficient to substantially reduce the degree of verbatim memorization in model outputs across semantically distinct datasets, while also controlling repetitive text generation and preserving LLM capability. While reducing verbatim memorization by over 70% across five models, our method increases LAMBADA perplexity by only 9.6% on average, 4 times lower than 37.9% given by existing SOTA attention-based intervention, and generates 2-5 times fewer repetitive tokens across datasets.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.361,
+      "published_at": "2026-12-22T08:48:02Z",
+      "updated_at": "2026-12-22T08:48:02Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36559v1",
+      "abs_url": "http://arxiv.org/abs/2612.36559v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36244",
+      "source": "arxiv",
+      "title": "Post-Training Loops Do Work in Hybrid LLMs",
+      "authors": [
+        "Binghui Xie",
+        "Yangkai Wei",
+        "Peiran Dong",
+        "Tianyi Zhang",
+        "Haoxiang Yang",
+        "Qixiong Jiang",
+        "Yifan Chang",
+        "Zexi Li",
+        "Kaiwen Zhou",
+        "Yinchuan Li"
+      ],
+      "abstract": "Looped Transformers spend more compute per token by reusing layers. Can a pretrained model learn to reason better by running its middle layers twice? We show that post- training alone is enough on 9B and 27B hybrid models. We train the shared middle layers, freeze the surrounding layers, and use a small gate to control what the first pass sends to the second. On math and science problems where both runs use exactly 1,024 thinking tokens, looping beats matched single-pass models by 4.8 percentage points on 9B and 4.7 on 27B. With a 65K generation budget, our 27B model scores 88.3% across math, science, and code, up from 86.0% for the pretrained model, with 50% fewer thinking tokens on average. On 9B, keeping separate recurrent states but sharing one attention cache preserves 91% of the second-pass gain at equal thinking length, with no retraining and no extra attention KV memory per token.",
+      "summary_zh": null,
+      "tldr": "Looped Transformers spend more compute per token by reusing layers. Can a pretrained model learn to reason better by running its middle layers twice? We show that post- training alone is enough on 9B and 27B hybrid models. We train the shared middle layers, freeze the surrounding layers, and use a small gate to control what the first pass sends to the second. On math and science problems where both runs use exactly 1,024 thinking tokens, looping beats matched single-pass models by 4.8 percentage points on 9B and 4.7 on 27B. With a 65K generation budget, our 27B model scores 88.3% across math, science, and code, up from 86.0% for the pretrained model, with 50% fewer thinking tokens on average. On 9B, keeping separate recurrent states but sharing one attention cache preserves 91% of the second-pass gain at equal thinking length, with no retraining and no extra attention KV memory per token.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.3175,
+      "published_at": "2026-12-22T04:13:58Z",
+      "updated_at": "2026-12-22T04:13:58Z",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36244v1",
+      "abs_url": "http://arxiv.org/abs/2612.36244v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.37426",
+      "source": "arxiv",
+      "title": "Beyond the Smoothness-Recall Paradox: Dual-Regime Composable NTK Memory for Long-Context Transformers",
+      "authors": [
+        "Xiaoyu Li",
+        "Chiwun Yang",
+        "Penghao Jiang",
+        "Zheng Gao",
+        "Jiaojiao Jiang"
+      ],
+      "abstract": "Compressing long prefix key-value (KV) caches into compact parametric operators promises $O(1)$-memory inference, as recently formulated by NTK-Attention (Liang et al., 2025). However, scaling static Neural Tangent Kernel (NTK) prefix operators to factual retrieval and multi-hop reasoning exposes a fundamental Smoothness---Recall Paradox: a rank-$D_{\\mathrm{eff}}$ static operator achieves $1 - O(1/M)$ output cosine similarity on diffuse queries as prefix length $M$ grows, yet incurs an irreducible $Ω((1 - D_{\\mathrm{eff}}/M)\\mathrm{Var}(V))$ mean-squared error on sharp verbatim lookup, collapsing passkey recall to 0%. Further, under Rotary Position Embeddings (RoPE), token pooling fails to commute with $SO(2)^{d/2}$ rotations, inducing query-position covariate shift and high-frequency Dirichlet kernel cancellation across pooled keys.\n  We resolve these pathologies by deriving Duo-NTK, a training-free, closed-form dual-regime composable memory over the exact partitioned Log-Sum-Exp (LSE) monoid that admits six major KV compression paradigms as boundary degenerations. Minimizing post-prefix reconstruction risk under a fixed memory budget bifurcates heads by spectral concentration: diffuse streaming heads (~65% of KV heads) compile into zero-KV-slot Cholesky NTK operators with closed-form holdout Wiener shrinkage at post-prefix Target-RoPE positions, freeing budget to concentrate un-averaged ridge-leverage span anchors with Top-$k$ chunk LSE routing onto sparse retrieval heads (~35%). We prove a chunk-count-independent partitioned error bound and closed-form Wiener optimality. Across Qwen2.5 (1.5B, 7B) and Llama-3.1-8B on LongBench and RULER (4K--16K) against 12 baselines (2023--2026), Duo-NTK (8.0x) ranks first on LongBench across both 7B/8B models (32.45 and 34.99) and reaches 75%--90% 16K RULER recall on Llama-3.1-8B at 3.6x--9.0x fewer active decode slots.",
+      "summary_zh": null,
+      "tldr": "Compressing long prefix key-value (KV) caches into compact parametric operators promises $O(1)$-memory inference, as recently formulated by NTK-Attention (Liang et al., 2025). However, scaling static Neural Tangent Kernel (NTK) prefix operators to factual retrieval and multi-hop reasoning exposes a fundamental Smoothness---Recall Paradox: a rank-$D_{\\mathrm{eff}}$ static operator achieves $1 - O(1/M)$ output cosine similarity on diffuse queries as prefix length $M$ grows, yet incurs an irreducible $Ω((1 - D_{\\mathrm{eff}}/M)\\mathrm{Var}(V))$ mean-squared error on sharp verbatim lookup, collapsing passkey recall to 0%. Further, under Rotary Position Embeddings (RoPE), token pooling fails to commute with $SO(2)^{d/2}$ rotations, inducing query-position covariate shift and high-frequency Dirichlet kernel cancellation across pooled keys.\n  We resolve these pathologies by deriving Duo-NTK, a training-free, closed-form dual-regime composable memory over the exact partitioned Log-Sum-Exp (LSE) monoid that admits six major KV compression paradigms as boundary degenerations. Minimizing post-prefix reconstruction risk under a fixed memory budget bifurcates heads by spectral concentration: diffuse streaming heads (~65% of KV heads) compile into zero-KV-slot Cholesky NTK operators with closed-form holdout Wiener shrinkage at post-prefix Target-RoPE positions, freeing budget to concentrate un-averaged ridge-leverage span anchors with Top-$k$ chunk LSE routing onto sparse retrieval heads (~35%). We prove a chunk-count-independent partitioned error bound and closed-form Wiener optimality. Across Qwen2.5 (1.5B, 7B) and Llama-3.1-8B on LongBench and RULER (4K--16K) against 12 baselines (2023--2026), Duo-NTK (8.0x) ranks first on LongBench across both 7B/8B models (32.45 and 34.99) and reaches 75%--90% 16K RULER recall on Llama-3.1-8B at 3.6x--9.0x fewer active decode slots.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.301,
+      "published_at": "2026-12-22T16:31:31Z",
+      "updated_at": "2026-12-22T16:31:31Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.37426v1",
+      "abs_url": "http://arxiv.org/abs/2612.37426v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36185",
+      "source": "arxiv",
+      "title": "Efficient On-Device Vector Retrieval with Matryoshka Adaptive Dimension",
+      "authors": [
+        "Maoliang Li",
+        "Zimo Guo",
+        "Jiayu Chen",
+        "Hailong Zou",
+        "Zihao Zheng",
+        "Chenren Xu",
+        "Xiang Chen"
+      ],
+      "abstract": "Personal on-device agents continuously accumulate embeddings that outgrow mobile DRAM, forcing approximate nearest neighbor search (ANNS) onto flash storage. Storage I/O dominates latency and exposes a fundamental tension between online adaptivity and flash efficiency: prior systems either lock reads to full vectors and static budgets, or use fine-grained pruning that fails to yield flash speedups. We observe that Matryoshka Representation Learning bridges this gap through progressive nested levels aligned with flash blocks. We present \\textsc{MAD-ANNS}, an on-device ANNS engine co-designing prefix-guided progressive search, combining prefix-only navigation, calibrated cross-level early stopping and staged reranking, and decoupled residual refinement, with a flash-aligned runtime featuring graph-ordered tiered storage, stage-aware prefetching, and shared caching with cross-query reuse. Across mobile and desktop platforms, \\textsc{MAD-ANNS} reduces latency by up to $7.36\\times$ over widely-adopted systems at matched recall and DRAM budgets.",
+      "summary_zh": null,
+      "tldr": "Personal on-device agents continuously accumulate embeddings that outgrow mobile DRAM, forcing approximate nearest neighbor search (ANNS) onto flash storage. Storage I/O dominates latency and exposes a fundamental tension between online adaptivity and flash efficiency: prior systems either lock reads to full vectors and static budgets, or use fine-grained pruning that fails to yield flash speedups. We observe that Matryoshka Representation Learning bridges this gap through progressive nested levels aligned with flash blocks. We present \\textsc{MAD-ANNS}, an on-device ANNS engine co-designing prefix-guided progressive search, combining prefix-only navigation, calibrated cross-level early stopping and staged reranking, and decoupled residual refinement, with a flash-aligned runtime featuring graph-ordered tiered storage, stage-aware prefetching, and shared caching with cross-query reuse. Across mobile and desktop platforms, \\textsc{MAD-ANNS} reduces latency by up to $7.36\\times$ over widely-adopted systems at matched recall and DRAM budgets.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AR、cs.DB主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.2993,
+      "published_at": "2026-12-22T03:15:51Z",
+      "updated_at": "2026-12-22T03:15:51Z",
+      "categories": [
+        "cs.AR",
+        "cs.DB",
+        "cs.DC"
+      ],
+      "keywords": [
+        "cs.AR",
+        "cs.DB",
+        "cs.DC"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36185v1",
+      "abs_url": "http://arxiv.org/abs/2612.36185v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.35715",
+      "source": "arxiv",
+      "title": "HAMP: Hessian Aware Automatic Mixed Precision QAT for Resource Constrained AI Systems",
+      "authors": [
+        "Abhijeet Manoj Pal",
+        "Adithya Thonse",
+        "Manu Mathew"
+      ],
+      "abstract": "Resource constrained AI Systems require aggressive model compression while preserving accuracy. Existing quantization methods are ill suited for this setting. Post Training Quantization (PTQ) fails on small, domain-specific datasets which are prevalent in microcontroller (MCUs) applications. Uniform Quantization Aware Training (QAT) assigns identical bitwidths to all layers regardless of sensitivity. This causes catastrophic accuracy loss on regression tasks and models are not compressed as they could have been. We present HAMP, a fully automatic, deterministic, Hessian aware mixed precision QAT pipeline that assigns hardware constrained bitwidths per layer. It uses a greedy algorithm and automatically selects the target average bitwidth using a binary search over calibration runs. On a regression task, HAMP recovers model performance where uniform 8-bit QAT fails completely (R$^2$: -172 to 0.99). It also achieves 1.03x-1.73x faster inference over uniform 8-bit QAT and 1.3x-5.5x SRAM reduction over float32 baselines for classification datasets. It is validated across 23 datasets spanning classification, regression, anomaly detection and forecasting on commercially available MCU devices. It is also benchmarked at MLPerf Tiny benchmark datasets.",
+      "summary_zh": null,
+      "tldr": "Resource constrained AI Systems require aggressive model compression while preserving accuracy. Existing quantization methods are ill suited for this setting. Post Training Quantization (PTQ) fails on small, domain-specific datasets which are prevalent in microcontroller (MCUs) applications. Uniform Quantization Aware Training (QAT) assigns identical bitwidths to all layers regardless of sensitivity. This causes catastrophic accuracy loss on regression tasks and models are not compressed as they could have been. We present HAMP, a fully automatic, deterministic, Hessian aware mixed precision QAT pipeline that assigns hardware constrained bitwidths per layer. It uses a greedy algorithm and automatically selects the target average bitwidth using a binary search over calibration runs. On a regression task, HAMP recovers model performance where uniform 8-bit QAT fails completely (R$^2$: -172 to 0.99). It also achieves 1.03x-1.73x faster inference over uniform 8-bit QAT and 1.3x-5.5x SRAM reduction over float32 baselines for classification datasets. It is validated across 23 datasets spanning classification, regression, anomaly detection and forecasting on commercially available MCU devices. It is also benchmarked at MLPerf Tiny benchmark datasets.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.AR主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.2958,
+      "published_at": "2026-12-21T19:29:28Z",
+      "updated_at": "2026-12-21T19:29:28Z",
+      "categories": [
+        "cs.LG",
+        "cs.AR"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.AR"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.35715v1",
+      "abs_url": "http://arxiv.org/abs/2612.35715v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36030",
+      "source": "arxiv",
+      "title": "SelfBlock: Self-Block Diffusion for Sequence Modeling",
+      "authors": [
+        "Jiuxiang Gu",
+        "Wenzhuo Xu",
+        "Jing Shi",
+        "Jason Kuen"
+      ],
+      "abstract": "Block diffusion denoises tokens in parallel within each block and generates blocks in sequence. Many existing block diffusion language models condition noisy blocks on a clean prefix through dual-stream training and cache historical keys and values (KV) at each layer during generation. Self-Block Diffusion (SelfBlock) uses separate KV sources for nearby and distant history. A chunk-local context encoder processes unmasked tokens independently within each chunk, supplying KV for completed blocks in the current chunk and for the entire preceding chunk. While predicting masked tokens, the denoiser writes final-layer KV that all reader layers share when attending to distant chunks. These distant states can carry context from before the chunk that produced them. Both clean and noisy views traverse the backbone during training. Restricting clean attention to each chunk reduces the number of query-key pairs. The denoiser writes distant KV from randomly masked reference text during training, while generation reuses the KV computed just before each sampled block's final reveal. With the query, mask and other KV fixed, the upper bound on a head's response to replacing distant clean KV scales with the KV discrepancy and the attention mass on distant tokens. At a tight cache budget, SelfBlock retains more history and achieves lower held-out denoising loss, while the largest budgets favor BD3LM. These findings suggest that SelfBlock could make block diffusion more practical for long-context applications where cache memory limits how much prior text a model can retain.",
+      "summary_zh": null,
+      "tldr": "Block diffusion denoises tokens in parallel within each block and generates blocks in sequence. Many existing block diffusion language models condition noisy blocks on a clean prefix through dual-stream training and cache historical keys and values (KV) at each layer during generation. Self-Block Diffusion (SelfBlock) uses separate KV sources for nearby and distant history. A chunk-local context encoder processes unmasked tokens independently within each chunk, supplying KV for completed blocks in the current chunk and for the entire preceding chunk. While predicting masked tokens, the denoiser writes final-layer KV that all reader layers share when attending to distant chunks. These distant states can carry context from before the chunk that produced them. Both clean and noisy views traverse the backbone during training. Restricting clean attention to each chunk reduces the number of query-key pairs. The denoiser writes distant KV from randomly masked reference text during training, while generation reuses the KV computed just before each sampled block's final reveal. With the query, mask and other KV fixed, the upper bound on a head's response to replacing distant clean KV scales with the KV discrepancy and the attention mass on distant tokens. At a tight cache budget, SelfBlock retains more history and achieves lower held-out denoising loss, while the largest budgets favor BD3LM. These findings suggest that SelfBlock could make block diffusion more practical for long-context applications where cache memory limits how much prior text a model can retain.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.LG主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.2832,
+      "published_at": "2026-12-21T23:55:39Z",
+      "updated_at": "2026-12-21T23:55:39Z",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36030v1",
+      "abs_url": "http://arxiv.org/abs/2612.36030v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.35758",
+      "source": "arxiv",
+      "title": "Just-in-Time Speculative Decoding",
+      "authors": [
+        "Ayoub Hammal",
+        "Pierre Zweigenbaum",
+        "Caio Corro"
+      ],
+      "abstract": "Speculative decoding accelerates generation from large language models (LLMs) by using a draft model that iteratively proposes continuations that can be verified in parallel by the target model. State-of-the-art draft models are trained offline for a specific target model. In this work, we introduce just-in-time speculative decoding, a novel approach to accelerate generation where the draft model is learned online during generation. Our method fits a kernel regression model on hidden representations of the target LLM. After each verification step, our draft model can be updated efficiently using the exact closed-form solution of the online training objective. Our approach requires no offline training and can be applied to any target model off-the-shelf. On seven LLMs from $0.6$B to $70$B parameters, our method speeds up generation by $2.0\\times$ to $2.7\\times$, outperforming other training-free methods while being competitive with trained draft models.",
+      "summary_zh": null,
+      "tldr": "Speculative decoding accelerates generation from large language models (LLMs) by using a draft model that iteratively proposes continuations that can be verified in parallel by the target model. State-of-the-art draft models are trained offline for a specific target model. In this work, we introduce just-in-time speculative decoding, a novel approach to accelerate generation where the draft model is learned online during generation. Our method fits a kernel regression model on hidden representations of the target LLM. After each verification step, our draft model can be updated efficiently using the exact closed-form solution of the online training objective. Our approach requires no offline training and can be applied to any target model off-the-shelf. On seven LLMs from $0.6$B to $70$B parameters, our method speeds up generation by $2.0\\times$ to $2.7\\times$, outperforming other training-free methods while being competitive with trained draft models.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.2772,
+      "published_at": "2026-12-21T19:58:37Z",
+      "updated_at": "2026-12-21T19:58:37Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.35758v1",
+      "abs_url": "http://arxiv.org/abs/2612.35758v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.35924",
+      "source": "arxiv",
+      "title": "Asterism: 3D Parallel Sparse Attention for Large-Scale Graph Transformers",
+      "authors": [
+        "Cunyang Wei",
+        "Abhinav Bhatele"
+      ],
+      "abstract": "Graph transformers (GTs) have emerged as a promising graph neural network approach to learn from graph data. GTs allow nodes to attend directly to other nodes, and have improved the state of the art in various areas of science from weather forecasting to molecular and materials modeling. However, full-graph GT training on graphs with millions of nodes exceeds the memory capacity and practical runtime limits of a single GPU. Existing distributed GT systems rely on suboptimal parallel strategies and kernels, and they fail to scale to large GPU counts. We present Asterism, a new library for training GTs, which tackles these challenges and scales to graphs with billions of edges and millions of nodes, on over a thousand GPUs. We employ a custom 3D hybrid parallel approach in Asterism to parallelize training. To improve computational efficiency, we develop fused graph attention kernels for graphs that are highly sparse and have highly uneven node degrees. Furthermore, we introduce a performance model to predict the best strategy and configuration at any scale. We evaluate Asterism on Perlmutter, where it runs up to 3.7x faster than the parallel strategies of prior work. Our strong scaling results further demonstrate its parallel efficiency.",
+      "summary_zh": null,
+      "tldr": "Graph transformers (GTs) have emerged as a promising graph neural network approach to learn from graph data. GTs allow nodes to attend directly to other nodes, and have improved the state of the art in various areas of science from weather forecasting to molecular and materials modeling. However, full-graph GT training on graphs with millions of nodes exceeds the memory capacity and practical runtime limits of a single GPU. Existing distributed GT systems rely on suboptimal parallel strategies and kernels, and they fail to scale to large GPU counts. We present Asterism, a new library for training GTs, which tackles these challenges and scales to graphs with billions of edges and millions of nodes, on over a thousand GPUs. We employ a custom 3D hybrid parallel approach in Asterism to parallelize training. To improve computational efficiency, we develop fused graph attention kernels for graphs that are highly sparse and have highly uneven node degrees. Furthermore, we introduce a performance model to predict the best strategy and configuration at any scale. We evaluate Asterism on Perlmutter, where it runs up to 3.7x faster than the parallel strategies of prior work. Our strong scaling results further demonstrate its parallel efficiency.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.DC主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.2486,
+      "published_at": "2026-12-21T22:04:14Z",
+      "updated_at": "2026-12-21T22:04:14Z",
+      "categories": [
+        "cs.LG",
+        "cs.DC"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.DC"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.35924v1",
+      "abs_url": "http://arxiv.org/abs/2612.35924v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36908",
+      "source": "arxiv",
+      "title": "DepthQuant: Depth Error Propagation for Mixed-Precision Bit Allocation",
+      "authors": [
+        "Zikang Zhu",
+        "Weikang Meng",
+        "Zheng Zhang"
+      ],
+      "abstract": "Mixed-precision quantization assigns a bit width to each unit of a large language model under a fixed bit budget, but most current methods decide the allocation from single-layer information and fall well short of full precision. This may be partly because single-layer methods miss information from deeper layers: similar quantization errors can produce different responses at the model output. To address this, we propose DepthQuant, a mixed-precision quantization method that uses depth error propagation as the signal that drives the bit allocation. By measuring the response each precision change induces one layer deeper and how much it changes the model output, DepthQuant spends the bit budget where more precision reduces that measured change the most. Built on this principle, DepthQuant introduces a cohesive multi-scale design: short-depth response scoring ranks precision changes by the response they induce one layer deeper, full-depth allocation then adjusts the resulting allocation by the error's effect on the model output, and a final step sets each row's range from information in its own layer. Experiments show that DepthQuant improves on the compared baselines in most evaluated settings, reducing perplexity by up to 40.6% at 2.5-bit average precision relative to the best-performing baseline. At 2-bit average precision, DepthQuant also achieves substantial gains over the mixed-precision baseline across all eight models, improving six-task zero-shot accuracy by up to 11.6 percentage points.",
+      "summary_zh": null,
+      "tldr": "Mixed-precision quantization assigns a bit width to each unit of a large language model under a fixed bit budget, but most current methods decide the allocation from single-layer information and fall well short of full precision. This may be partly because single-layer methods miss information from deeper layers: similar quantization errors can produce different responses at the model output. To address this, we propose DepthQuant, a mixed-precision quantization method that uses depth error propagation as the signal that drives the bit allocation. By measuring the response each precision change induces one layer deeper and how much it changes the model output, DepthQuant spends the bit budget where more precision reduces that measured change the most. Built on this principle, DepthQuant introduces a cohesive multi-scale design: short-depth response scoring ranks precision changes by the response they induce one layer deeper, full-depth allocation then adjusts the resulting allocation by the error's effect on the model output, and a final step sets each row's range from information in its own layer. Experiments show that DepthQuant improves on the compared baselines in most evaluated settings, reducing perplexity by up to 40.6% at 2.5-bit average precision relative to the best-performing baseline. At 2-bit average precision, DepthQuant also achieves substantial gains over the mixed-precision baseline across all eight models, improving six-task zero-shot accuracy by up to 11.6 percentage points.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.2117,
+      "published_at": "2026-12-22T12:23:05Z",
+      "updated_at": "2026-12-22T12:23:05Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36908v1",
+      "abs_url": "http://arxiv.org/abs/2612.36908v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.37363",
+      "source": "arxiv",
+      "title": "Info-Store: Multimodal Information Stores for Long Context Compression",
+      "authors": [
+        "Anastasios Tsetsilas",
+        "Soroush Seifi",
+        "Rahaf Aljundi"
+      ],
+      "abstract": "Long multimodal context compression enables the reuse of compact multimodal document representations across multiple queries, avoiding repeated full-context processing. However, existing methods, including trainable memories, often suffer substantial performance degradation compared to full-context processing. We propose info-store, a framework that decouples document knowledge retention from extraction. Document-specific soft-prompt memories are distilled through question-free self-study to preserve information independently of anticipated queries, while a lightweight adapter, pretrained once per domain on proxy data, provides question-answering capabilities, format compliance, and memory composition. We first evaluate info-store on text-only benchmarks, then show its effectiveness on multimodal documents containing text, charts, tables, and images. Across textual and multimodal benchmarks and three models, info-store outperforms training-free and training-based compression methods at compression rates up to ~40x. For documents exceeding the model's context window, info-store maintains robust performance and widens its advantage over competing methods. Our results demonstrate the potential of decoupling information retention from extraction for effective and generalizable multimodal long-context compression.",
+      "summary_zh": null,
+      "tldr": "Long multimodal context compression enables the reuse of compact multimodal document representations across multiple queries, avoiding repeated full-context processing. However, existing methods, including trainable memories, often suffer substantial performance degradation compared to full-context processing. We propose info-store, a framework that decouples document knowledge retention from extraction. Document-specific soft-prompt memories are distilled through question-free self-study to preserve information independently of anticipated queries, while a lightweight adapter, pretrained once per domain on proxy data, provides question-answering capabilities, format compliance, and memory composition. We first evaluate info-store on text-only benchmarks, then show its effectiveness on multimodal documents containing text, charts, tables, and images. Across textual and multimodal benchmarks and three models, info-store outperforms training-free and training-based compression methods at compression rates up to ~40x. For documents exceeding the model's context window, info-store maintains robust performance and widens its advantage over competing methods. Our results demonstrate the potential of decoupling information retention from extraction for effective and generalizable multimodal long-context compression.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.2116,
+      "published_at": "2026-12-22T16:02:58Z",
+      "updated_at": "2026-12-22T16:02:58Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.37363v1",
+      "abs_url": "http://arxiv.org/abs/2612.37363v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.37545",
+      "source": "arxiv",
+      "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+      "authors": [
+        "Andrea Miele",
+        "Riccardo Tripodi",
+        "Robin Faro",
+        "Kimon Protopapas",
+        "Aurelien Lucchi",
+        "Ilija Bogunovic"
+      ],
+      "abstract": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about $2\\times10^{21}$ FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-state diffusion inside blocks of 32 tokens, a diffusion transformer whose middle layers are looped, and self-conditioning between denoising passes. After supervised fine-tuning, we post-train it with reinforcement learning, train three domain experts and merge them, rescaling each merged update so that the sum does not break the model. On four reasoning benchmarks, Basil matches diffusion models of 1.7B to 8B parameters trained with 55 to 185 times more compute, and outperforms autoregressive models of its size. Self-speculative decoders and a dedicated inference engine let it commit several tokens per forward pass: it generates about 900 tokens per second on one H200 at its best accuracy, and more than 1,400 in FP8. We describe the full recipe: the training mixtures, what each stage cost, and the role of each component.",
+      "summary_zh": null,
+      "tldr": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about $2\\times10^{21}$ FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-state diffusion inside blocks of 32 tokens, a diffusion transformer whose middle layers are looped, and self-conditioning between denoising passes. After supervised fine-tuning, we post-train it with reinforcement learning, train three domain experts and merge them, rescaling each merged update so that the sum does not break the model. On four reasoning benchmarks, Basil matches diffusion models of 1.7B to 8B parameters trained with 55 to 185 times more compute, and outperforms autoregressive models of its size. Self-speculative decoders and a dedicated inference engine let it commit several tokens per forward pass: it generates about 900 tokens per second on one H200 at its best accuracy, and more than 1,400 in FP8. We describe the full recipe: the training mixtures, what each stage cost, and the role of each component.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.1826,
+      "published_at": "2026-12-22T17:32:39Z",
+      "updated_at": "2026-12-22T17:32:39Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.37545v1",
+      "abs_url": "http://arxiv.org/abs/2612.37545v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.36855",
+      "source": "arxiv",
+      "title": "Not All Ambiguities Are Created Equal: Characterizing Latent Ambiguity Signals via Layerwise Probing",
+      "authors": [
+        "Adil Bahaj",
+        "Mounir Ghogho"
+      ],
+      "abstract": "Large Language Models (LLMs) typically return a single answer even for ambiguous prompts. We investigate whether information predictive of ambiguity is encoded in pre-answer hidden states by training lightweight probes across decoder layers of frozen Llama and Qwen models (0.8B--9B, base and instruction-tuned) using five benchmarks. Through exhaustive experiments, we demonstrate that: \\textbf{(1) Depth:} Probe accuracy peaks in mid-to-late layers; \\textbf{(2) Scale:} Performance gains are modest and largely, but not universally, monotonic across model sizes; \\textbf{(3) Alignment:} Instruction-tuning yields inconsistent, dataset-dependent effects; and \\textbf{(4) Data:} Ambiguity is hardest to detect when relying on external retrieval or multi-turn context.",
+      "summary_zh": null,
+      "tldr": "Large Language Models (LLMs) typically return a single answer even for ambiguous prompts. We investigate whether information predictive of ambiguity is encoded in pre-answer hidden states by training lightweight probes across decoder layers of frozen Llama and Qwen models (0.8B--9B, base and instruction-tuned) using five benchmarks. Through exhaustive experiments, we demonstrate that: \\textbf{(1) Depth:} Probe accuracy peaks in mid-to-late layers; \\textbf{(2) Scale:} Performance gains are modest and largely, but not universally, monotonic across model sizes; \\textbf{(3) Alignment:} Instruction-tuning yields inconsistent, dataset-dependent effects; and \\textbf{(4) Data:} Ambiguity is hardest to detect when relying on external retrieval or multi-turn context.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.1635,
+      "published_at": "2026-12-22T11:46:14Z",
+      "updated_at": "2026-12-22T11:46:14Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.36855v1",
+      "abs_url": "http://arxiv.org/abs/2612.36855v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.35911",
+      "source": "arxiv",
+      "title": "Villanova2: Building Competitive Open LLMs for Five European Languages",
+      "authors": [
+        "Stefano Simonazzi",
+        "Luca Tedeschini",
+        "Kamyar Zeinalipour",
+        "Giuseppe Curci",
+        "Matteo Gabburo",
+        "Daniela Baiamonte",
+        "Anna Murolo",
+        "Caterina Zapparoli",
+        "Elena Fano",
+        "Elisavet Soumaka",
+        "Fabrizio Esposito",
+        "Giovanni Maggiali",
+        "Lydia Stoyanova",
+        "Manuel Garcia Arriola",
+        "Mirko Bagni",
+        "Nataliia Kalugina",
+        "Raffaella Tornincasa",
+        "Samantha Scorpioni",
+        "Sean Cesare Lazzeri",
+        "Silvia Arruzzolo",
+        "Silvia Gardini",
+        "Simona Bisi",
+        "Stefania Caprara",
+        "Stefania Gentile",
+        "Veronica Di Marco",
+        "Veronica Villa",
+        "Andrea Zugarini"
+      ],
+      "abstract": "We present Villanova2, a fully open-source family of language models for English, French, German, Italian and Spanish. The family has two models, both trained from scratch: Villanova2-2B, a dense Transformer with 2.4B parameters, and Villanova2-15B-A3B, a hybrid Mixture-of-Experts model with 15.5B total parameters, of which 3.9B are active per token. They share a new tokenizer, built for the five target languages, and the same 4.7T-token pre-training pipeline, which extends the training context up to 128k tokens. Post-training combines supervised fine-tuning, preference optimization and reinforcement learning with verifiable rewards. Across 37 base-model benchmarks, both models achieve competitive scores among models with comparable numbers of active parameters, trailing significantly only models with 2-3x more active parameters. Across 85 benchmarks for instruction-tuned models, Villanova2-2B is the best-performing EU model in its size class, outperforming strong competitors such as Qwen3.5-2B. Villanova2-15B-A3B is likewise the best EU model in its size class, competing with Kolibri-1 (78.1B-A3.5B) and Apertus-v1.5-70B despite requiring 4-5x less memory. Outside English, Villanova2-15B-A3B has the highest average of all the European models we compare. We also extend both base models to vision, with a focus on documents: the resulting vision-language models rank first in their size classes on MDU, our multilingual document-understanding benchmark.",
+      "summary_zh": null,
+      "tldr": "We present Villanova2, a fully open-source family of language models for English, French, German, Italian and Spanish. The family has two models, both trained from scratch: Villanova2-2B, a dense Transformer with 2.4B parameters, and Villanova2-15B-A3B, a hybrid Mixture-of-Experts model with 15.5B total parameters, of which 3.9B are active per token. They share a new tokenizer, built for the five target languages, and the same 4.7T-token pre-training pipeline, which extends the training context up to 128k tokens. Post-training combines supervised fine-tuning, preference optimization and reinforcement learning with verifiable rewards. Across 37 base-model benchmarks, both models achieve competitive scores among models with comparable numbers of active parameters, trailing significantly only models with 2-3x more active parameters. Across 85 benchmarks for instruction-tuned models, Villanova2-2B is the best-performing EU model in its size class, outperforming strong competitors such as Qwen3.5-2B. Villanova2-15B-A3B is likewise the best EU model in its size class, competing with Kolibri-1 (78.1B-A3.5B) and Apertus-v1.5-70B despite requiring 4-5x less memory. Outside English, Villanova2-15B-A3B has the highest average of all the European models we compare. We also extend both base models to vision, with a focus on documents: the resulting vision-language models rank first in their size classes on MDU, our multilingual document-understanding benchmark.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.1595,
+      "published_at": "2026-12-21T21:57:47Z",
+      "updated_at": "2026-12-21T21:57:47Z",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.35911v1",
+      "abs_url": "http://arxiv.org/abs/2612.35911v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.37536",
+      "source": "arxiv",
+      "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+      "authors": [
+        "Heng You",
+        "Jinyi Liu",
+        "Haoran Li",
+        "Yuanliang Zhu",
+        "Hao Wei",
+        "Xiaoyong Chen",
+        "Qiyu Wu",
+        "Dong Li",
+        "Yan Zheng",
+        "Jianye Hao"
+      ],
+      "abstract": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training. Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer. On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer, while mean offline QA decreases by 3.13 points. During evaluation, we hold the answer model and judge fixed, and assess performance on the private benchmark and eight public benchmarks. Across private and public evaluations, the highest score in each setting is achieved by a MemorySystem instance using either Quality Writer or Efficient Writer. Finally, offline experiments on quality-efficiency unification show that directional preference optimization followed by dual-teacher offline distillation enables a single dense model to switch between Quality and Efficient modes through a system prompt, providing a direction for future deployment.",
+      "summary_zh": null,
+      "tldr": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost. We present MemoraX-Text-Writer-1.0 (MemoraX W1), a family of dedicated memory-writing models built on Qwen3.5-9B, together with the EvalFramework end-to-end evaluation framework and the MemoraX-MemBench private benchmark. Our models use a unified five-field protocol to produce structured, traceable memories. A content-driven multi-route data pipeline provides supervision for two-stage training. Supervised fine-tuning first produces an SFT model, followed by two sequential reinforcement learning phases that use the same reward formulation combining downstream answer quality with an output-length penalty. The first phase places greater emphasis on answer quality to obtain Quality Writer; the second continues from Quality Writer and places greater emphasis on output-length control to obtain Efficient Writer. On the three internal monitoring sets, the Efficient Writer reduces the total number of serialized memory tokens across valid outputs by 52.1% relative to Quality Writer, while mean offline QA decreases by 3.13 points. During evaluation, we hold the answer model and judge fixed, and assess performance on the private benchmark and eight public benchmarks. Across private and public evaluations, the highest score in each setting is achieved by a MemorySystem instance using either Quality Writer or Efficient Writer. Finally, offline experiments on quality-efficiency unification show that directional preference optimization followed by dual-teacher offline distillation enables a single dense model to switch between Quality and Efficient modes through a system prompt, providing a direction for future deployment.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.1209,
+      "published_at": "2026-12-22T17:26:59Z",
+      "updated_at": "2026-12-22T17:26:59Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.37536v1",
+      "abs_url": "http://arxiv.org/abs/2612.37536v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    }
+  ]
+}
