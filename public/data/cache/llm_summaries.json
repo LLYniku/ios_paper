@@ -30220,5 +30220,179 @@
     "keywords": [
       "cs.LG"
     ]
+  },
+  "arxiv:2612.47059|6389a7004f4f6459db936df0fd6c0fabb46284fc|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU requests or requires host offloading. To resolve this trade-off, we introduce BIFOCAL, which keeps an O(1) private ring for nearby tokens and reads distant KV directly from the target cache using one target layer as a parameter-free selector. For multi-head latent attention (MLA) targets, an MLA BIFOCAL drafter shares one compressed layout across near and far states. However, MLA drafting can increase compute-bound overhead at large batch sizes, and unaligned near-far KV mixing works only on MLA targets: on grouped-query attention (GQA) targets, combining independent private and target KV in one softmax starves final-layer far attention. To enable GQA drafting, we introduce BIFOCAL-ANCHOR, which aligns near and far subspaces via learned local residuals on the target KV basis. At 128K tokens, both designs cut private draft KV by over 99.6% without host offload. On LongCat-Flash-Lite, BIFOCAL achieves the highest acceptance across five long-context retrieval and agent benchmarks and serves 96 concurrent 64K-128K requests faster than host-offloaded HiDraft. On Qwen3-4B/8B, BIFOCAL-ANCHOR delivers strong long-context acceptance across eight benchmarks and higher concurrent 128K inference efficiency.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL"
+    ]
+  },
+  "arxiv:2612.45943|f8314ef48faf279d507391946bd9bfcf4be9573d|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation, enabling efficient and end-to-end trainable memory management. However, existing native memory architectures often suffer from information loss due to latent compression and limited adaptability due to predefined memory management strategies. To address these challenges, we propose MemGist, a native memory architecture featuring hybrid memory representations and autonomous memory management. MemGist encodes historical information into contextualized hidden states of selected memory tokens that serve both as compact working representations and as native indices for retrieving paired verbatim text, balancing efficiency and information fidelity. Through dedicated memory tokens, MemGist autonomously determines what to retain, when to recall latent memories, and when to retrieve verbatim details, enabling adaptive memory management across diverse scenarios. Through three stages of supervised fine-tuning, MemGist progressively learns to encode and utilize latent memories, autonomously manage memory storage and recall, and retrieve verbatim details when needed. We then employ reinforcement learning to further explore and refine memory management strategies. Across diverse benchmarks, MemGist outperforms other native memory architectures. With a 128K-token history, MemGist achieves a $3.66\\times$ decoding speedup over the full KV cache baseline. Further analysis also shows that MemGist exhibits strong contextualized recall capabilities. These results demonstrate the effectiveness and efficiency of MemGist in long-term memory tasks.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL"
+    ]
+  },
+  "arxiv:2612.46493|fd84801dc965b1380444ea18a21464dbf08b58ff|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Looped language models scale effective depth and latent reasoning by reusing shared Transformer blocks, but sequential per-token recurrence severely bottlenecks autoregressive decoding. Self-speculative decoding pipelines candidate tokens across positions and depths; however, indiscriminately expanding execution batches wastes compute on rejected branches and inflates per-step latency. We propose CASS (Critical-Path-Aware Scheduling for Self-Speculative Decoding), an online framework that couples feedback-driven candidate lifecycle management with cost-aware speculative allocation. Across calls, CASS preserves cached hidden and KV states via reversible subtree pausing and defers suffix retrieval to the next executable main chain. Within each call, it bundles candidates with causal prerequisite ancestors and maximizes a one-step critical-path surrogate against marginal GPU latency. Under causal closure, this surrogate benefit reduces exactly to node-additive terminal probability mass, enabling fast joint batch selection priced by profiled Pre, Core, and Coda CUDA Graph costs. Across five checkpoints from two looped model families, CASS achieves $2.64\\times$--$6.48\\times$ speedups over full-depth AR on RTX 4090, outperforming the fastest competing method by 4.8%--18.1% across all ten evaluation panels. In controlled comparisons with maximum-width execution, CASS reduces recurrent computation by 37.9%--40.9% while improving throughput across all four model--GPU settings. On RTX A6000, CASS reaches $7.15\\times$ speedup over AR on the Main Suite.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AI"
+    ]
+  },
+  "arxiv:2612.45573|3b5cd5a8e2fbfae719bba065d3d913298314b18a|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "KV-cache memory is a major bottleneck for long-context LLM inference. Most existing KV-cache compression methods assign a fixed cache budget to all requests, resulting in either overallocation, which wastes KV cache, or underallocation, which can cause degradation in the task performance score, a.k.a. the task score. We present BRACE-KV, a framework that selects a cache budget for each request while controlling the probability of KV-cache underallocation. Because the task score does not always increase with a higher cache budget, BRACE-KV defines the stable budget requirement as the smallest cache budget from which all higher tested budgets remain within a predefined performance tolerance of the FullKV score (the task score obtained using the complete KV cache without compression). We prove that KV-cache underallocation is characterized by a single critical score per request, enabling calibration of the decision threshold on held-out data with a high-probability guarantee over the calibration sample that the future underallocation risk does not exceed a user-specified target. Across four 8B model-backend settings on LongBench, BRACE-KV with critical-score calibration uses the lowest mean selected budget of any calibrated policy, 38.86% of FullKV under the prescribed underallocation risk limit. A calibrated fixed policy subject to the same limit uses 2.32x as much budget. A dataset-identity routing diagnostic further indicates that the critical-score policy recovers 91.8% of the fixed-to-routing budget gap without using dataset identity at inference.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL"
+    ]
+  },
+  "arxiv:2612.46492|bd29a182f0949ea8e12a4223604624347d2099f7|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Approximate inference methods such as sparse attention and quantization accelerate single decoding steps, yet often make reasoning models write longer chains until derivations hit token limits and lose accuracy. We prove an exact formula linking step-level errors to chain length and accuracy: when approximation nudges a model to extend its derivation, extra steps compound geometrically, erasing per-token speedups and leaving inference slower and less accurate. Real-GPU evaluations confirm longer traces, multiplied truncations, and stagnant or slower time per correct answer. This motivates keeping intermediate reasoning exact, deciding only when to stop, and reinvesting freed KV memory into larger batches. Because prompting an answer mid-thought makes models finish eagerly even on wrong guesses, ContraStop tests whether stopping survives swapping in a competing answer, calibrated on online stopping points. Across five benchmarks and four models under one fixed setup, ContraStop sharply cuts tokens and truncations while preserving accuracy for multi-fold speedup.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL"
+    ]
+  },
+  "arxiv:2612.46622|adb66102cc9b8cd512b243a1f4d4e310c7cff52e|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "arXiv:2612.46622v1 Announce Type: new \nAbstract: The key-value (KV) cache is the primary memory bottleneck in autoregressive LLM inference, and two compression families address it: quantization (reducing per-entry bit-width) and token eviction (removing less important entries). Their savings are widely assumed to compose. We test that assumption on four open-weight models spanning two KV head counts and three layer counts - Llama 3.1-8B, Mistral-7B, Qwen3-8B and GLM-4-9B - measuring peak memory and throughput on all four and output quality on two, on Apple M1 Max with MLX.\n  Our central methodological finding is that a compression ratio must be measured rather than inferred from bit-width. The 3-bit quantizer we evaluate is credited with ~5x stored compression; measured, the implementation available to us achieves 1.12-1.78x, and most of what its cache holds is a Johnson-Lindenstrauss sketch the runtime never reads. Its own byte accounting raised an exception on every call, so nothing could have caught this. We release the tool that measures what a cache stores and what it allocates.\n  Substantively, token eviction reduces peak memory by up to 40% at 4K context, but that saving falls to 17% on GLM-4's 2-KV-head geometry and reverses at short contexts. Eviction's quality cost is steeply budget-dependent: at a 64-token budget both evictors drive GSM8K to 0.0%, while at the 256-token budget our memory results use, no difference from baseline is resolvable on Llama and Mistral loses a measurable 19-21 points on GSM8K. Finally, the two families compose in stored memory (29.56x at 4K) but not in peak memory, where a cache doing both is 6% worse than eviction alone - once eviction has run, the tokens quantization would have compressed best are already gone.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AR、cs.DC主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AR",
+      "cs.DC"
+    ]
+  },
+  "arxiv:2612.45954|6e6a2644db8d0df3b6d37da8c1cfad15a1153885|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "During autoregressive generation, a dense Transformer typically maintains a key-value pair for each preceding token in every attention layer. We study whether a language model can replace most global attention layers with a tree of learned summaries. QuadScan recursively combines four adjacent spans into a learned summary using local causal attention, followed by a second pass providing each position with a representation of preceding tokens. On the single seed shared by all three 64M-parameter, 12-layer models after 100M FineWeb-Edu tokens, QuadScan-Hybrid (10 tree, 2 global layers) achieved lower test perplexity than all-tree QuadScan (12 tree layers) or Dense (12 global layers): 55.89, 84.71, and 70.78. Keeping the count and positions of the two global layers unchanged while training all layers from scratch, we compared binary and four-way trees across five paired seeds using symmetric fused Triton kernels. At the 4,096-token training length, the four-way hybrid lowered test perplexity by 0.53 points on average (below our 1-point practical threshold), used 1,062.5 MiB less peak memory, and trained $1.90\\times$ as fast. In a separate matched benchmark under torch.compile, both models accelerate substantially and four-way throughput remains $1.26\\times$ binary (109.9 vs. 87.6 thousand tokens per second). On two separately trained stack tasks (bracket and postfix arithmetic extrapolation), the all-tree model retained higher accuracy than the hybrid as inputs grew. During generation, reserving capacity $C$ sets tree height $H=\\lceil\\log_4 C\\rceil$, with each tree layer storing five half-width vectors per level ($5H$ per sequence). With eight 16K prompts, a 24-layer hybrid used 1.01 GiB of cache versus 12.05 GiB for Dense, primarily from keeping two global layers while tree state stayed below 1% of cache.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.CL主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG",
+      "cs.CL"
+    ]
+  },
+  "arxiv:2612.45601|ad7d3ea2d6a17dc09625258029a35d88e40c09a5|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Multi-tenant serving of large language models (LLMs) on resource-constrained heterogeneous workstations can improve resource utilization and aggregate throughput, but energy-efficient resource allocation under diverse tenant latency requirements remains challenging. Mixture-of-Experts (MoE) execution strategies distribute computation and memory differently across GPUs and CPUs, enabling flexible resource allocation and GPU sharing while expanding the deployment design space. Cetus characterizes execution strategies across ten MoE models and one dense model. Our measurements reveal that latency-optimal configurations can incur higher energy consumption and that independently optimizing tenant configurations can reduce system-wide efficiency. Across 580 deployment scenarios, Cetus compares conventional placement approaches and LLM-based agents under five levels of system knowledge, ranging from hardware and model specifications to comprehensive empirical measurements. GPU sharing reduces optimal power by at least 5\\% in 36\\% of power-minimizing multi-tenant scenarios. With hardware and model specifications alone, agents identify deployments within 5\\% of the reference power optimum in 50--63\\% of the 494 power-minimizing scenarios, compared with 39\\% for both the best heuristic and exact search under estimated costs. Selectively profiling four configurations increases the near-optimal rate to 70\\% at a median cost of 1.7 GPU-hours, matching or exceeding the performance of all agents without candidate-specific measurements.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI、cs.DC主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AI",
+      "cs.DC",
+      "cs.PF"
+    ]
+  },
+  "arxiv:2612.46551|6cb19808d308890a119532336f62baa89c811594|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Deploying small language models (0.8B-8B-A1B) on mobile devices is constrained by LPDDR5 bandwidth, RAM/storage budgets, and uneven CPU/GPU kernel coverage. Extreme ternary (TQ2_0) and 1-bit (Q1_0) formats work on 35B-class MoEs but fail on 0.8B-2B dense models and narrow-expert MoEs (Ling-3.0-tiny). Auditing llama.cpp (b12774) shows ARM64 online CPU_REPACK accelerates 4-bit formats (Q4_0, Q4_K), whereas Q2_K and TQ2_0 lack ARM64 repack kernels, creating a decode-versus-prefill split. We present SLIM-Q, an empirical study pairing tied-embedding compression (Q6_K -> Q4_K) and script-scoped zero-dequantization BPE-closure pruning with optional role-asymmetric quantization (keeping full-attention, boundary, and ffn_down layers in Q4_0/Q4_K while quantizing interior DeltaNet or MoE gate/up experts to Q2_K). On a 200-case suite, SLIM-Q-4M reduces Qwen3.5-2B GGUF size by 16.4% (1020.7 MiB) at 83.0% accuracy with +18.5% x86 decode (+17.4% Pixel 7 Pro, -4.8% wall time); SLIM-Q-24R reaches 820.0 MiB (-32.9%) at 80.0% accuracy and +30.6% Pixel 7 Pro decode, trading prefill (59.20 vs. 97.67 t/s; 70.66 t/s with our NEON q2_K_8x8 kernel). On F16-origin public benchmarks (WikiText-2 BPB, BFCL-200, MMLU-300), ZH+EN BPE-closure pruning is near-lossless (0/500 discordant on SLIM-Q-4M, 1/500 on SLIM-Q-24R, <=+0.0011 BPB) while cutting GPU wall time by 19.2%-21.2%. Composing pruning orthogonally, pruned IQ4_XS (982.0 MiB) reaches 72.5% BFCL-200 and 46.3% MMLU-300 (vs. F16 70.5%/38.7%), and pruned Q4_0 (980.9 MiB) reaches 63.0%/44.0%, both beating SLIM-Q-4M (1060.9 MiB, 47.0%/40.7%) at ~80 MiB smaller size. At ~850 MiB, SLIM-Q-24R beats pruned IQ3_M on BFCL-200 (50.5% vs. 39.5%, p=0.0071) while trailing on MMLU-300 (25.0% vs. 39.3%, p=7.5e-5).",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.AR主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG",
+      "cs.AR",
+      "cs.CL"
+    ]
+  },
+  "arxiv:2612.46785|e2f0d10c9f820df7e26366ac22fd71dff748ed15|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "arXiv:2612.46785v1 Announce Type: new \nAbstract: Multi-agent LLM workflows-spanning autonomous software engineering (OpenCode, Claude Code, Pi Agent, ChatDev), repository localization (RepoQA), multi-hop reasoning (AutoGen, Society-of-Mind), deep web research (GPT-Researcher), and collaborative evaluation (ChatEval, CAMEL)-execute as directed acyclic graphs (DAGs) of specialized subagents that repeatedly consume identical source files, tool outputs, and retrieved documents behind distinct role prompts. Conventional exact-prefix caching misses this cross-prefix sharing (44%-69% of uncached prefill tokens overall; 54%-87% along the DAG critical path), driving per-task inference costs on frontier commercial APIs to $0.88-$5.12 per coding task. We present REDKNOT-MLA, a non-invasive cross-prefix deep-state reuse runtime for DeepSeek-V4.1-Flash built atop DeepInfer and deployed on 8x Huawei Ascend 950DT NPU clusters to achieve ultra-low multi-agent inference cost without sacrificing accuracy.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI、cs.SE主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AI",
+      "cs.SE"
+    ]
+  },
+  "arxiv:2612.46084|eb169b34db8c41e3ca0ed7a7a637438c51f8e0ae|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Efficient web content extraction remains a fundamental challenge in web data mining. While large language models (LLMs) achieve remarkable extraction quality through their reasoning capabilities, applying them to billions of web pages via per-page inference is computationally prohibitive. We propose Neural-to-Symbolic Reasoning (NSR), a paradigm that shifts LLMs from online inference engines to offline synthesizers of reusable symbolic programs. Instead of performing expensive per-page LLM inference, NSR distills LLM reasoning into compact Symbolic Decoders, interpretable and deterministic programs that execute efficiently on CPUs at negligible cost. To enable scalable synthesis, NSR first partitions web pages into structurally consistent clusters, allowing pages with shared layouts to reuse the same decoder. It then introduces \\emph{Agentic Searching}, where LLMs autonomously generate, evaluate, and refine candidate symbolic programs, ultimately synthesizing an expert symbolic decoder for each cluster. NSR achieves state-of-the-art extraction quality across multiple benchmarks while producing higher-quality corpora for both LLM pre-training and Web-QA. We further deploy NSR in a production search engine processing over 50 billion web pages. By amortizing neural reasoning into reusable symbolic programs, NSR reduces GPU computation by orders of magnitude while preserving extraction quality, establishing a practical paradigm for interpretable, web-scale content extraction in the LLM era.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AI"
+    ]
+  },
+  "arxiv:2612.46404|b35452fbc706247588c9b4ec481dde1040adce36|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Intra-expert channel pruning reduces memory consumption and per-token computation in mixture-of-experts (MoE) language models while preserving the pretrained router and all experts. However, existing methods often adopt uniform expert widths or couple capacity allocation with calibration statistics, leaving underexplored how capacity should be distributed under an exact global pruning budget. We propose HARP, a framework that decouples capacity allocation from channel selection to preserve cross-task performance. Its calibration-free Hierarchical Capacity Allocator (HCA) derives layer and expert priorities from pretrained weight concentration and assigns three hardware-aligned width tiers under an exact global budget. HCA accommodates existing channel scorers and supports efficient grouped matrix multiplication on GPUs. Across three MoE models and eight benchmarks, replacing uniform allocation with HCA improves mean retained performance (MRP) by 9.2-15.9 percentage points across three scorers on Qwen3 and Qwen3.6 at 50% pruning. At fixed layer budgets and width distributions, WikiText-2 routing frequency yields lower held-out text KL divergence but trails HARP in mean math and code accuracy by 26.1 points on Qwen3 and 33.9 on Qwen3.6. Optional SP rank anchoring further improves MRP in 46 of 48 calibration settings. On a single NVIDIA H20, HARP saves 27-30 GiB and delivers $1.13$-$1.26\\times$ prefill and $1.02$-$1.21\\times$ end-to-end speedups across batch sizes 1-16.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG",
+      "cs.AI"
+    ]
+  },
+  "arxiv:2612.46915|d35c2adfdf51abc5f7a7a11b9e03e563b7d4e0b3|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Reasoning models spend substantial compute on long chains of thought yet freeze their input key-value cache after prefill, reading the prompt only once. Across four reasoning models, adding candidate facts cuts multi-hop accuracy by 10.4-24.0 percentage points. Controls matching length and target position recover 9.4-15.9 points of pooled accuracy, showing the drop comes from candidate count rather than length. Attention attribution and a Gaussian scaling law trace this decay to cumulative background dilution from many ordinary distractors outweighing the worst rival; once a distractor leads, uniform sharpening provably fails. Refreshing all-layer keys and values on just the 0.23% of rows mentioned mid-trace realigns queries and keys across layers and repairs 86.6% of misreads at zero cache growth, versus only 3.1% for in-place overwrites without suffix replay. Frozen-cache dilution and stateful refresh extend to Wikipedia prose; on non-templated MuSiQue, frozen retrieval heads route sparse paragraph repair without entity matching. A training-free online probe shows that trigger lag and replay cost cap external patching, motivating native in-loop refresh during decoding.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI、cs.CL主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ]
+  },
+  "arxiv:2612.45611|ab48af6525478ed16e6a14bfd942eea973d8055f|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Cloud platforms have become the primary infrastructure for deploying and serving large language models. However, service providers may deviate from client-specified settings during inference while still generating seemingly correct results. Although proof-based and recomputation-based verification approaches exist, prohibitive proof-generation costs and substantial replay overhead make broad verification coverage expensive. This lack of efficient, scalable verification limits clients' ability to audit whether inference was executed as agreed. We present Aevum, a framework for accurate and scalable verification of LLM inference integrity through deterministic replay. Aevum reduces recomputation costs by replacing token-by-token model re-execution with a single prefill pass and selectively replaying computation regions from their required boundary states. Its shared runtime coordinates verification policies with complementary resource demands to improve throughput, while reducing provider overhead through shared evidence collection and asynchronous state transfer that preserve static CUDA Graph execution. We evaluate Aevum's detection coverage, online serving overhead, and trusted-server scalability. Results show that Aevum outperforms existing verification methods, and its full verification can achieve about $10\\times$ speed-up regarding verification throughput against existing recomputation-based verification.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AI"
+    ]
+  },
+  "arxiv:2612.46268|7bd99001bc58feaec0cb592c12f7816068344290|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Large Reasoning Models trained with reinforcement learning and long Chain-of-Thought supervision perform well on mathematics, formal logic, programming, and scientific tasks, but their reasoning traces frequently become longer and more repetitive than accuracy gains justify. This survey reviews single-trajectory methods for maintaining or improving accuracy with fewer output tokens, counting both reasoning and answer tokens while setting aside parallel test-time scaling, serving-system optimizations, multi-model routing, tool-augmented agents, and readability analyses. We first review empirical causes of inefficiency, including overthinking, underthinking, training-induced length bias, limits on self-correction, redundancy-detection criteria, and token utility. For explicit methods, we separate two distinct dimensions: process efficiency controls how much explicit thinking a model performs, and representation efficiency changes the form of intermediate steps. We then cover implicit and latent reasoning methods, where output-token counts alone do not capture internal computation and must be read alongside latent depth, FLOPs, and latency. Covering literature through December 2026, we summarize evaluation metrics, reported accuracy-length trade-offs, multimodal extensions, and open evaluation problems.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AI"
+    ]
+  },
+  "arxiv:2612.46190|aeec74d266520b28478b42d9496c7229fc14a4e7|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Context parallelism (CP) scales linear attention to long contexts, and hybrid models adopt zigzag partitioning to balance causal attention workloads. However, recovering boundary states across non-contiguous chunks under non-diagonal transitions remains challenging, incurring high communication and storage costs. In this paper, we propose Bidirectional Folded Prefix Scan (BFPS), an efficient three-stage CP strategy supporting zigzag partitioning and non-diagonal transitions. First, adjacent devices exchange affine summaries to fold chunks into contiguous two-chunk intervals. Second, odd and even device domains concurrently run prefix scans over their sequence halves. Third, BFPS distributes the prefixes in one round for boundary-state recovery. This design achieves logarithmic communication depth and per-device transfer volume with constant temporary storage, while overlapping computation and communication via head-group pipelining. On 256 Ascend 950DT NPUs, BFPS accelerates Kimi Delta Attention (KDA) by $2.36\\times$ over KCP at a sequence length of $16\\text{K}$ per NPU. For a 1B hybrid model with a sequence length of $1\\text{K}$ per NPU, BFPS improves end-to-end training throughput by $49.7\\%$ while keeping the temporary memory required for the KDA scan nearly constant as the CP size increases.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AI"
+    ]
+  },
+  "arxiv:2612.45785|e824353e41e81c59ec6a57f9f8668a27764c0be8|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Local inference depends on quantisation: a standard laptop with 24 GB memory can hold a 27B model at 4-5 bits per weight, but not at full precision. Every quantised model deviates from the original, and in agentic use cases these deviations compound over many steps. BaseQuant builds quantised models that minimise the difference to the full-precision model at any given file size. It assigns the optimal format to each tensor, uses K-quants and i-quants, calibrates rounding with an importance matrix and GPTQ, and draws its calibration data from the distribution the model sees in deployment. We have released BaseQuant versions of seven dense and mixture-of-experts models, each as a .base bundle for BaseRT and as a GGUF for llama$.$cpp. BaseQuant achieves lower KL divergence from the full-precision model than any reference quantisation for the released models. At the recommended Medium size, for example, KL divergence is 81% lower for Gemma 4 E4B-it, 69% for Bienenelfe-Mini, and 15% for Qwen4-35B-A3B and Qwen3.8-27B. All models are available at https://huggingface.co/collections/basecompute/basequant-v1.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+    ]
+  },
+  "arxiv:2612.47105|c5f132ae421f48073e692cd412e53538d77e3053|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Computer-use agents (CUAs) alternate between multimodal LLM calls and post-action waits for the graphical interface to update. Existing CUAs generate repetitive outputs during decoding and rely on fixed post-action delays, making them inefficient and leaving the GPU underutilized. To address these bottlenecks, we introduce EchoCUA, a lossless acceleration system that reuses earlier responses to accelerate decoding and repurposes post-action waits for speculative early inference. During decoding, EchoCUA merges candidate continuations retrieved from earlier responses with those from a lightweight draft model into a speculation tree verified in a single forward pass. After each action, EchoCUA uses adaptive visual stabilization to release screenshots promptly while concurrently prefilling shared context and launching speculative inference on candidate screenshots. Experiments on OSWorld and MobileWorld show that EchoCUA achieves a 1.55x-3.09x decoding speedup and reduces end-to-end task time by 39.7-53.8% over the autoregressive baseline while preserving task success rate.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.AI主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+    ]
+  },
+  "arxiv:2612.45582|b88bf349f39169e657421aa768d766ce1627620e|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "We present VigenFlow, a full-stack dataflow framework that accelerates diffusion transformer (DiT) models for image generation and editing on AMD Ryzen AI NPUs. The framework combines four complementary techniques. ChunkAttn multicasts keys and values across compute tiles while keeping the online softmax state local to each tile. The bandwidth-efficient GEMM kernel (ATB-PR) keeps selected weight tiles on chip for reuse across token blocks. FlowCNN accelerates the variational autoencoder by forming convolution inputs on chip and fusing elementwise operations with convolution. Through dataflow-runtime co-design, we adapt data transfers and attention masks to the output and reference image sizes without recompiling compatible kernels. For four-step 1024 x 1024 generation with 256-token prompts, VigenFlow achieves end-to-end (E2E) speedups of 1.47x on FLUX.2-klein-4B (6.84 s) and 1.25x on FLUX.1-schnell (18.2 s) over the AMD Ryzen AI Software 1.8 NPU baseline. VigenFlow also runs FLUX.2-klein-4B with 512-token prompts (7.44 s) and Z-Image-Turbo (17.04 s), both unavailable in the tested demo. Across the three models, VigenFlow achieves 3.93-5.39x E2E speedups over the integrated GPU and, at the best power efficiency setting, achieves 3.12-4.17x the energy efficiency of the integrated GPU. For FLUX.2-klein-4B editing with 1024 x 1024 input and output images, we measured an E2E latency of 17.71 s.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AR主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.AR"
+    ]
+  },
+  "arxiv:2612.46228|a625e5f759f118160ccf4c2b5dd8ce7a815c594c|gpt-5.4-mini|zh-Hans": {
+    "summary_zh": null,
+    "tldr": "Delta-rule recurrent language models update a fixed-size memory matrix using the residual between a target and the value retrieved at a write key. Because the arriving token participates in constructing that key, the update residual can vanish even when the preceding query failed to predict the incoming observation, decoupling memory updates from actual prediction errors. Inspired by innovations in classical recursive filtering, we introduce Forecast, a recurrent architecture built on a simple rule: today's query is tomorrow's key. At each step, every head adds a memory readout to a local prediction of the next latent observation, and one step later reuses that same query as its write key. This tying guarantees that the delta rule corrects the exact prediction made before the observation arrived with minimum Frobenius-norm change before retention, aligns read and write coordinates by construction, and reduces algebraically to a single chunk-parallel gated delta scan per layer with fixed-size state. Controlled ablations decoupling key timing from query reuse inside Gated DeltaNet confirm that cross-step query tying uniquely improves perplexity, retrieval, and sensitivity to distant evidence with fewer parameters and higher throughput. Trained on the same 100B tokens, our 1.3B Forecast model outperforms Gated DeltaNet and Gated DeltaNet-2 in WikiText-2 perplexity, in-context retrieval, length extrapolation across all six corpora, and end-to-end training throughput.",
+    "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+    "keywords": [
+      "cs.LG"
+    ]
   }
 }
