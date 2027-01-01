@@ -1,0 +1,962 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2027-01-01T02:18:47.023890Z",
+  "recommendation_date": "2027-01-01",
+  "timezone": "Asia/Taipei",
+  "source": [
+    "arxiv"
+  ],
+  "language": "zh-Hans",
+  "config": {
+    "categories": [
+      "cs.AI",
+      "cs.LG",
+      "cs.CL",
+      "cs.DB",
+      "cs.AR"
+    ],
+    "max_paper_num": 30,
+    "model": "gpt-5.4-mini"
+  },
+  "stats": {
+    "total_candidates": 300,
+    "recommended_count": 30,
+    "llm_summary_count": 0
+  },
+  "papers": [
+    {
+      "id": "arxiv:2612.48034",
+      "source": "arxiv",
+      "title": "WaveFit: Wave-Aware Split Selection for INT4 KV-Cache Decode Attention",
+      "authors": [
+        "Hung-Wei Lai",
+        "Chih-Chung Hsu"
+      ],
+      "abstract": "Quantizing the key-value (KV) cache to 4 bits substantially reduces memory traffic during large language model decoding. However, the resulting speedup depends on how the GPU distributes work across sequences. In large batches with mixed sequence lengths, existing attention kernels often restrict thread blocks to a single execution wave. This limits the parallelism available to long sequences and leaves much of the GPU idle once shorter sequences finish. We present WaveFit, an INT4 decode attention kernel that adapts parallelism to the sequence lengths in each batch. WaveFit uses smaller thread blocks to double the number of blocks that can execute concurrently on an NVIDIA H200. Its wave-aware split selection assigns more blocks to longer sequences and predicts when the additional parallelism outweighs the cost of extra execution waves and reductions. Across 94 large mixed-length batches, WaveFit achieves a median kernel speedup of 2.87x over FOSCAR. Median effective KV bandwidth rises from 1.56 to 3.89 TB/s. Ablation experiments show that wave-aware split selection contributes most of the performance gain, raising the cumulative speedup from 1.10x with the kernel alone to 2.62x. In vLLM, WaveFit delivers 1.65-1.85x the throughput of FOSCAR when long contexts fill the KV cache.",
+      "summary_zh": null,
+      "tldr": "Quantizing the key-value (KV) cache to 4 bits substantially reduces memory traffic during large language model decoding. However, the resulting speedup depends on how the GPU distributes work across sequences. In large batches with mixed sequence lengths, existing attention kernels often restrict thread blocks to a single execution wave. This limits the parallelism available to long sequences and leaves much of the GPU idle once shorter sequences finish. We present WaveFit, an INT4 decode attention kernel that adapts parallelism to the sequence lengths in each batch. WaveFit uses smaller thread blocks to double the number of blocks that can execute concurrently on an NVIDIA H200. Its wave-aware split selection assigns more blocks to longer sequences and predicts when the additional parallelism outweighs the cost of extra execution waves and reductions. Across 94 large mixed-length batches, WaveFit achieves a median kernel speedup of 2.87x over FOSCAR. Median effective KV bandwidth rises from 1.56 to 3.89 TB/s. Ablation experiments show that wave-aware split selection contributes most of the performance gain, raising the cumulative speedup from 1.10x with the kernel alone to 2.62x. In vLLM, WaveFit delivers 1.65-1.85x the throughput of FOSCAR when long contexts fill the KV cache.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.DC主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 5.2104,
+      "published_at": "2026-12-30T08:57:38Z",
+      "updated_at": "2026-12-30T08:57:38Z",
+      "categories": [
+        "cs.LG",
+        "cs.DC",
+        "cs.PF"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.DC",
+        "cs.PF"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48034v1",
+      "abs_url": "http://arxiv.org/abs/2612.48034v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48589",
+      "source": "arxiv",
+      "title": "Universal 8 KB Codebooks for On-the-Fly Edge LLM Weight Synthesis",
+      "authors": [
+        "Mubarek Mohammed"
+      ],
+      "abstract": "arXiv:2612.48589v1 Announce Type: new \nAbstract: Single-batch autoregressive LLM decoding is severely memory-bandwidth bound, streaming gigabytes of weights from DRAM for one multiply-accumulate per byte. Trading DRAM bandwidth for on-chip weight synthesis fits FPGAs and edge processors, where decompressed weights stream transiently from a tiny on-chip lookup table (LUT) straight into compute units.\n  In this hardware-ML co-design study across Qwen2.5 (0.5B to 32B), we first show why common alternatives fail: cross-layer matrix regression collapses post-training (over 150,000 perplexity) due to inter-layer near-orthogonality, k-means indices are already 99.5% entropy-optimal (making rANS/Huffman hardware unnecessary), and zero-shot structured MLP pruning degrades 3B models far worse than vector quantization.\n  We then introduce Universal 8 KB INT8 Vector-GPTQ (P0), a pipeline that applies a multiplier-free Block-64 Walsh-Hadamard \"shaker\" to erase weight outliers and folds sign symmetry into an antipodal 12-bit code, letting a single 8 KB INT8 dictionary synthesize every layer across the entire Transformer. On Qwen2.5-3B-Instruct, P0 compresses Transformer blocks 5.32x to 994.2 MiB--fitting inside a single 1 GiB edge-FPGA LPDDR4 bank--while retaining 72.5% ARC-Easy accuracy (-1.0%) and 9.11 WikiText-2 PPL (+0.99).\n  We validate P0 across three setups: (i) live Intel MAX 10 DE10-Lite FPGA silicon (0-LSB bit-exact across 2.62M weights, 2,481 LEs; standalone Agilex 5 projections up to 13.43 tok/s); (ii) an Apple M4 Mac Mini (16 GB) Metal GPU, achieving 72.47 tok/s on 3B decoding (4.33x over FP16) and projecting 32B inference in 10.91 GiB; and (iii) SystemVerilog RTL synthesis, where frozen-P0 + rsLoRA boosts pass rate 1.5x over FP16 (6/15 vs. 4/15) while improving WikiText-2 PPL (8.46 to 8.41).",
+      "summary_zh": null,
+      "tldr": "arXiv:2612.48589v1 Announce Type: new \nAbstract: Single-batch autoregressive LLM decoding is severely memory-bandwidth bound, streaming gigabytes of weights from DRAM for one multiply-accumulate per byte. Trading DRAM bandwidth for on-chip weight synthesis fits FPGAs and edge processors, where decompressed weights stream transiently from a tiny on-chip lookup table (LUT) straight into compute units.\n  In this hardware-ML co-design study across Qwen2.5 (0.5B to 32B), we first show why common alternatives fail: cross-layer matrix regression collapses post-training (over 150,000 perplexity) due to inter-layer near-orthogonality, k-means indices are already 99.5% entropy-optimal (making rANS/Huffman hardware unnecessary), and zero-shot structured MLP pruning degrades 3B models far worse than vector quantization.\n  We then introduce Universal 8 KB INT8 Vector-GPTQ (P0), a pipeline that applies a multiplier-free Block-64 Walsh-Hadamard \"shaker\" to erase weight outliers and folds sign symmetry into an antipodal 12-bit code, letting a single 8 KB INT8 dictionary synthesize every layer across the entire Transformer. On Qwen2.5-3B-Instruct, P0 compresses Transformer blocks 5.32x to 994.2 MiB--fitting inside a single 1 GiB edge-FPGA LPDDR4 bank--while retaining 72.5% ARC-Easy accuracy (-1.0%) and 9.11 WikiText-2 PPL (+0.99).\n  We validate P0 across three setups: (i) live Intel MAX 10 DE10-Lite FPGA silicon (0-LSB bit-exact across 2.62M weights, 2,481 LEs; standalone Agilex 5 projections up to 13.43 tok/s); (ii) an Apple M4 Mac Mini (16 GB) Metal GPU, achieving 72.47 tok/s on 3B decoding (4.33x over FP16) and projecting 32B inference in 10.91 GiB; and (iii) SystemVerilog RTL synthesis, where frozen-P0 + rsLoRA boosts pass rate 1.5x over FP16 (6/15 vs. 4/15) while improving WikiText-2 PPL (8.46 to 8.41).",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AR主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.8316,
+      "published_at": null,
+      "updated_at": null,
+      "categories": [
+        "cs.AR"
+      ],
+      "keywords": [
+        "cs.AR"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48589v1.pdf",
+      "abs_url": "https://arxiv.org/abs/2612.48589",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48743",
+      "source": "arxiv",
+      "title": "GGUFlash: An Inference Engine for Fast, Lossless Speculative Decoding of Quantized GGUF LLMs",
+      "authors": [
+        "Chi Liu",
+        "Xin Chen",
+        "Yuchuan Weng",
+        "Srinivasan Manoharan"
+      ],
+      "abstract": "Quantized GGUF checkpoints are widely used to deploy open-weight large language models (LLMs), yet single-stream autoregressive decoding remains memory-bandwidth-bound by per-token weight reads. Speculative decoding amortizes this cost across candidate blocks, but on modern hybrid architectures, parallel multi-row verification can alter floating-point reductions and corrupt in-place recurrent states upon draft rejection, silently changing outputs. To address this limitation, we present GGUFlash, an open-source CUDA inference engine for fast and strictly lossless speculative decoding on GGUF models. GGUFlash combines load-time INT8 tensor-core weight repacking with row-invariant reductions, position-keyed sampling, and tape-and-fold recurrent state rollback across dense, Gated DeltaNet hybrid, and Mixture-of-Experts (MoE) architectures. Evaluations on NVIDIA H100 show that GGUFlash outperforms plain llama.cpp by 2.96-6.21x, llama.cpp with native DFlash(2) by 1.29-1.88x, and llama.cpp long-prompt prefill by 2.0-3.8x (2.16-4.40x over its own plain decoder), with 100% token-identical outputs. GGUFlash is available on GitHub and PyPI.",
+      "summary_zh": null,
+      "tldr": "Quantized GGUF checkpoints are widely used to deploy open-weight large language models (LLMs), yet single-stream autoregressive decoding remains memory-bandwidth-bound by per-token weight reads. Speculative decoding amortizes this cost across candidate blocks, but on modern hybrid architectures, parallel multi-row verification can alter floating-point reductions and corrupt in-place recurrent states upon draft rejection, silently changing outputs. To address this limitation, we present GGUFlash, an open-source CUDA inference engine for fast and strictly lossless speculative decoding on GGUF models. GGUFlash combines load-time INT8 tensor-core weight repacking with row-invariant reductions, position-keyed sampling, and tape-and-fold recurrent state rollback across dense, Gated DeltaNet hybrid, and Mixture-of-Experts (MoE) architectures. Evaluations on NVIDIA H100 show that GGUFlash outperforms plain llama.cpp by 2.96-6.21x, llama.cpp with native DFlash(2) by 1.29-1.88x, and llama.cpp long-prompt prefill by 2.0-3.8x (2.16-4.40x over its own plain decoder), with 100% token-identical outputs. GGUFlash is available on GitHub and PyPI.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.DC主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.7205,
+      "published_at": "2026-12-30T16:09:42Z",
+      "updated_at": "2026-12-30T16:09:42Z",
+      "categories": [
+        "cs.CL",
+        "cs.DC"
+      ],
+      "keywords": [
+        "cs.CL",
+        "cs.DC"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48743v1",
+      "abs_url": "http://arxiv.org/abs/2612.48743v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48579",
+      "source": "arxiv",
+      "title": "MambaMolt: Low-Rank Recurrent State Truncation with Iterative SVD Update for Memory-Efficient Hybrid Mamba Inference",
+      "authors": [
+        "Woojin Hyun, Yongwoo Lee, Sangjin Kim"
+      ],
+      "abstract": "arXiv:2612.48579v1 Announce Type: new \nAbstract: Hybrid language models reduce KV cache growth through recurrent layers, yet per-request recurrent states can dominate GPU memory in large-batch serving. State quantization reduces storage but can discard small updates through repeated rounding. We observe that recurrent state energy concentrates in a few singular directions that evolve during decoding, and that singular values alone do not fully capture their importance for future outputs. We propose MambaMolt, which exploits scalar decay and rank-one writes to update low-rank factors through incremental SVD without dense reconstruction. Readout-Weighted Truncation (RWT) incorporates future readout importance when enabled by model-level calibration, while Head-Wise Rank Calibration (HRC) allocates ranks according to head sensitivity. We combine numerical stabilization with mixed-precision factor storage and implement readout-first kernel fusion to reduce decoding overhead. With HRC at mean rank 4 for Mamba-2 hybrids and 8 for Qwen3.5, MambaMolt requires 1.3-2.0 effective bits per state element across four hybrids. On three hybrids, 64K retrieval and four-task average reasoning accuracy remain within 0.25 and 2.0 percentage points of FP32-state Dense, respectively. At mean rank 4, MambaMolt achieves up to 1.62x matched-batch decoding speedup on Nemotron Nano 9B v2 and 2.59x peak throughput on Nemotron 3 Super 120B (efficiency only), both over FP16-state Dense. Code: https://github.com/artvill040807-ux/MambaMolt_Code",
+      "summary_zh": null,
+      "tldr": "arXiv:2612.48579v1 Announce Type: new \nAbstract: Hybrid language models reduce KV cache growth through recurrent layers, yet per-request recurrent states can dominate GPU memory in large-batch serving. State quantization reduces storage but can discard small updates through repeated rounding. We observe that recurrent state energy concentrates in a few singular directions that evolve during decoding, and that singular values alone do not fully capture their importance for future outputs. We propose MambaMolt, which exploits scalar decay and rank-one writes to update low-rank factors through incremental SVD without dense reconstruction. Readout-Weighted Truncation (RWT) incorporates future readout importance when enabled by model-level calibration, while Head-Wise Rank Calibration (HRC) allocates ranks according to head sensitivity. We combine numerical stabilization with mixed-precision factor storage and implement readout-first kernel fusion to reduce decoding overhead. With HRC at mean rank 4 for Mamba-2 hybrids and 8 for Qwen3.5, MambaMolt requires 1.3-2.0 effective bits per state element across four hybrids. On three hybrids, 64K retrieval and four-task average reasoning accuracy remain within 0.25 and 2.0 percentage points of FP32-state Dense, respectively. At mean rank 4, MambaMolt achieves up to 1.62x matched-batch decoding speedup on Nemotron Nano 9B v2 and 2.59x peak throughput on Nemotron 3 Super 120B (efficiency only), both over FP16-state Dense. Code: https://github.com/artvill040807-ux/MambaMolt_Code",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.6648,
+      "published_at": null,
+      "updated_at": null,
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48579v1.pdf",
+      "abs_url": "https://arxiv.org/abs/2612.48579",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48839",
+      "source": "arxiv",
+      "title": "InvariKV: A Fast, Bit-Reproducible Inference System for Long Reasoning Chains",
+      "authors": [
+        "Shankai Chen",
+        "Jun Ouyang",
+        "Zixiao Jin",
+        "Xin Dong",
+        "Siyu Zhu",
+        "Haisheng Fu",
+        "Jiachun Liao",
+        "Yang He",
+        "Jie Liang"
+      ],
+      "abstract": "Serving engines now offer reproducible inference: a request and seed give the same output at any load. It matters most on long reasoning chains, where load alone moves a 4B model's AIME score in vLLM between 38 and 47 of 60, but it costs speed: there vLLM's and SGLang's reproducible modes hold only if concurrency is capped to avoid preemption, and are then 8-10x slower than vLLM's fastest mode. Compressed KV caches, speculative decoding and dynamic scheduling would win the speed back, but together make outputs depend on the schedule: even with batch-invariant numerics, all 45 AIME chains that evict diverge when the tokens per step change. With reproducibility as the design constraint, InvariKV co-designs a 4-bit evicting cache, a multi-position kernel and scheduling for schedule invariance: the cache state depends only on committed tokens. We prove this makes speculation exact and give five sufficient rules, all needed in ablation; the three for the cache cost 3% of throughput. At a preset slot count, outputs are bit-identical across loads, step sizes and preemption in every test, on six models and up to 64k tokens. At 4B, InvariKV is 1.59-1.68x faster than our engine with an FP8 cache, which is also reproducible. On long chains under memory pressure, it even beats vLLM's fastest, non-reproducible mode by 1.08-1.32x. Seed-averaged accuracy stays within 1.1 points of a full cache.",
+      "summary_zh": null,
+      "tldr": "Serving engines now offer reproducible inference: a request and seed give the same output at any load. It matters most on long reasoning chains, where load alone moves a 4B model's AIME score in vLLM between 38 and 47 of 60, but it costs speed: there vLLM's and SGLang's reproducible modes hold only if concurrency is capped to avoid preemption, and are then 8-10x slower than vLLM's fastest mode. Compressed KV caches, speculative decoding and dynamic scheduling would win the speed back, but together make outputs depend on the schedule: even with batch-invariant numerics, all 45 AIME chains that evict diverge when the tokens per step change. With reproducibility as the design constraint, InvariKV co-designs a 4-bit evicting cache, a multi-position kernel and scheduling for schedule invariance: the cache state depends only on committed tokens. We prove this makes speculation exact and give five sufficient rules, all needed in ablation; the three for the cache cost 3% of throughput. At a preset slot count, outputs are bit-identical across loads, step sizes and preemption in every test, on six models and up to 64k tokens. At 4B, InvariKV is 1.59-1.68x faster than our engine with an FP8 cache, which is also reproducible. On long chains under memory pressure, it even beats vLLM's fastest, non-reproducible mode by 1.08-1.32x. Seed-averaged accuracy stays within 1.1 points of a full cache.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.6235,
+      "published_at": "2026-12-30T16:48:42Z",
+      "updated_at": "2026-12-30T16:48:42Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48839v1",
+      "abs_url": "http://arxiv.org/abs/2612.48839v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48556",
+      "source": "arxiv",
+      "title": "Binary Attention: Towards Computationally Efficient Large Language Models",
+      "authors": [
+        "Vibhuti Kumari"
+      ],
+      "abstract": "arXiv:2612.48556v1 Announce Type: new \nAbstract: Self-attention is the core mechanism of the Transformer architecture, upon which most modern Large Language Models (LLMs) are built. However, standard self-attention exhibits high time and memory complexity, particularly for long input sequences. Pairwise dot-product computations between Query and Key vectors primarily determine the time complexity of standard self-attention. These computations capture the relationships between tokens in an input sequence. My research is based on the hypothesis that every token may not need to interact with every other token in the input sequence. By reducing token-to-token interactions, my primary research objective is to reduce the time complexity of self-attention while maintaining and potentially enhancing overall model performance. I propose a simple and flexible attention mechanism, termed Binary Attention, inspired by binary search. Unlike conventional self-attention, in which every token computes attention scores against all other tokens in the input sequence, my proposed approach progressively narrows the search space through selective contextual evaluation. By progressively reducing the search space at each iteration, I aim to eliminate exhaustive Query-Key comparisons and reduce the computational requirements of conventional self-attention. The proposed Binary Attention mechanism is designed to reduce both time and space complexity from O(n^2) to \\(O(n \\log n)\\), while preserving contextual representations and minimizing potential performance degradation.",
+      "summary_zh": null,
+      "tldr": "arXiv:2612.48556v1 Announce Type: new \nAbstract: Self-attention is the core mechanism of the Transformer architecture, upon which most modern Large Language Models (LLMs) are built. However, standard self-attention exhibits high time and memory complexity, particularly for long input sequences. Pairwise dot-product computations between Query and Key vectors primarily determine the time complexity of standard self-attention. These computations capture the relationships between tokens in an input sequence. My research is based on the hypothesis that every token may not need to interact with every other token in the input sequence. By reducing token-to-token interactions, my primary research objective is to reduce the time complexity of self-attention while maintaining and potentially enhancing overall model performance. I propose a simple and flexible attention mechanism, termed Binary Attention, inspired by binary search. Unlike conventional self-attention, in which every token computes attention scores against all other tokens in the input sequence, my proposed approach progressively narrows the search space through selective contextual evaluation. By progressively reducing the search space at each iteration, I aim to eliminate exhaustive Query-Key comparisons and reduce the computational requirements of conventional self-attention. The proposed Binary Attention mechanism is designed to reduce both time and space complexity from O(n^2) to \\(O(n \\log n)\\), while preserving contextual representations and minimizing potential performance degradation.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.51,
+      "published_at": null,
+      "updated_at": null,
+      "categories": [
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48556v1.pdf",
+      "abs_url": "https://arxiv.org/abs/2612.48556",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48564",
+      "source": "arxiv",
+      "title": "Can LLMs Really Reason on Large Graphs? Capabilities, Bottlenecks, and Limits",
+      "authors": [
+        "Rongzheng Wang, Shihao He, Yunqiao Zhang, Jiakai Li, Muquan Li, Jielei Wang, Dingyuan Rao, Shuang Liang, Ke Qin"
+      ],
+      "abstract": "arXiv:2612.48564v1 Announce Type: new \nAbstract: Large language models (LLMs) have been demonstrated to solve many graph problems on small-scale inputs, yet accuracy drops rapidly as graphs grow. Existing LLM-based systems sidestep this barrier with external tools or multi-agent workflows, leaving open where reasoning fails inside the model. Investigating LLMs across scales and architectures, we identify two bottlenecks: (1) information access in attention and long-context KV readout, and (2) state maintenance in tracking intermediate states via next-token generation. Specifically, when a large graph contains many unrelated edges, specialized attention heads still locate the relevant edges, yet the model cannot reliably read them from the KV cache. To test whether this access bottleneck is separable, we introduce Attention-Indexed Reading (AIR), a training-free diagnostic intervention that locates edges via attention and re-reads them in a fresh context. AIR raises accuracy from 20.5% to 82.6% on 17 large-graph tasks and by 14.8 to 25.8 percentage points on real-world networks. However, removing unrelated edges exposes a deeper barrier: on clean graphs, accuracy declines as the relevant subgraph expands and early errors propagate. Across scales, graph post-training, and frontier models, stronger LLMs handle larger graphs yet most struggle with global state maintenance.",
+      "summary_zh": null,
+      "tldr": "arXiv:2612.48564v1 Announce Type: new \nAbstract: Large language models (LLMs) have been demonstrated to solve many graph problems on small-scale inputs, yet accuracy drops rapidly as graphs grow. Existing LLM-based systems sidestep this barrier with external tools or multi-agent workflows, leaving open where reasoning fails inside the model. Investigating LLMs across scales and architectures, we identify two bottlenecks: (1) information access in attention and long-context KV readout, and (2) state maintenance in tracking intermediate states via next-token generation. Specifically, when a large graph contains many unrelated edges, specialized attention heads still locate the relevant edges, yet the model cannot reliably read them from the KV cache. To test whether this access bottleneck is separable, we introduce Attention-Indexed Reading (AIR), a training-free diagnostic intervention that locates edges via attention and re-reads them in a fresh context. AIR raises accuracy from 20.5% to 82.6% on 17 large-graph tasks and by 14.8 to 25.8 percentage points on real-world networks. However, removing unrelated edges exposes a deeper barrier: on clean graphs, accuracy declines as the relevant subgraph expands and early errors propagate. Across scales, graph post-training, and frontier models, stronger LLMs handle larger graphs yet most struggle with global state maintenance.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.4718,
+      "published_at": null,
+      "updated_at": null,
+      "categories": [
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48564v1.pdf",
+      "abs_url": "https://arxiv.org/abs/2612.48564",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48634",
+      "source": "arxiv",
+      "title": "AdaWrite: Adaptive Write Depth Routing for Test-Time Training",
+      "authors": [
+        "Yuan Zhuang, Robert P. Trevino, Dan Klarman, Dongjin Song, Fei Miao, Xiaodong Liu"
+      ],
+      "abstract": "arXiv:2612.48634v1 Announce Type: new \nAbstract: Test-time training (TTT) models store information from long contexts by updating fast weights during inference. Common implementations process every chunk at full depth, even when much of the context repeats. We introduce AdaWrite, a parameter-efficient method that reduces the cost of context processing, or prefill. AdaWrite learns how many layers of a frozen TTT backbone to run for each updating chunk. An early exit skips deeper layers and leaves their fast states unchanged. We first train intermediate readouts, then train the router with a detached full-depth teacher and a penalty on computation. On LaCT, AdaWrite achieves its largest measured prefill speedup on S-NIAH-1, a retrieval task with repetitive filler. Retrieval accuracy improves beyond the training context length but falls on shorter inputs. The router concentrates deep writes near the needle without supervision on its location. Replaying the learned writes at full depth preserves nearly all of the mean retrieval gain. On other retrieval tasks and natural text, the router uses more layers and achieves quality close to the full-depth baseline. Experiments on TTT-E2E show modest computational savings with a different memory update rule.",
+      "summary_zh": null,
+      "tldr": "arXiv:2612.48634v1 Announce Type: new \nAbstract: Test-time training (TTT) models store information from long contexts by updating fast weights during inference. Common implementations process every chunk at full depth, even when much of the context repeats. We introduce AdaWrite, a parameter-efficient method that reduces the cost of context processing, or prefill. AdaWrite learns how many layers of a frozen TTT backbone to run for each updating chunk. An early exit skips deeper layers and leaves their fast states unchanged. We first train intermediate readouts, then train the router with a detached full-depth teacher and a penalty on computation. On LaCT, AdaWrite achieves its largest measured prefill speedup on S-NIAH-1, a retrieval task with repetitive filler. Retrieval accuracy improves beyond the training context length but falls on shorter inputs. The router concentrates deep writes near the needle without supervision on its location. Replaying the learned writes at full depth preserves nearly all of the mean retrieval gain. On other retrieval tasks and natural text, the router uses more layers and achieves quality close to the full-depth baseline. Experiments on TTT-E2E show modest computational savings with a different memory update rule.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.449,
+      "published_at": null,
+      "updated_at": null,
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48634v1.pdf",
+      "abs_url": "https://arxiv.org/abs/2612.48634",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48623",
+      "source": "arxiv",
+      "title": "CacheUp: Incremental Cache Transfer When Hybrid Language Models Take Turns",
+      "authors": [
+        "Yuanze Xu, Hao Qiu, Tianzhu Ye, Xiangxiang Dai, Dongfang Zhao, Yuhang Yao, Xutong Liu, Furu Wei"
+      ],
+      "abstract": "arXiv:2612.48623v1 Announce Type: new \nAbstract: When language models take turns in a dialogue, each typically reprocesses the turns it missed. This incremental prefill delays the first token after each switch. In hybrid models, catching up requires appending keys and values in full attention layers and updating a fixed-size state in each recurrent layer. We introduce CacheUp, which lets the returning model update its cache from its partner's activations without a full forward pass over the missed turns. In Gated DeltaNet layers, the returning model advances its own state by running its recurrence on translated inputs. In full attention layers, we find that the linear maps commonly used to transfer keys and values can shrink key norms and shift attention away from transferred tokens. CacheUp restores key norms per head and sharpens attention within long, repetitive segments. Across three Qwen3.5 pairs and three task groups, CacheUp trails incremental prefill by 1.44 points on average, outperforming all cache transfer baselines. When a larger Qwen3.5 model takes over from a smaller one, CacheUp achieves a $5.13$-$11.80\\times$ speedup in time to first token over incremental prefill on 32K-token histories with 4K or 16K missing tokens.",
+      "summary_zh": null,
+      "tldr": "arXiv:2612.48623v1 Announce Type: new \nAbstract: When language models take turns in a dialogue, each typically reprocesses the turns it missed. This incremental prefill delays the first token after each switch. In hybrid models, catching up requires appending keys and values in full attention layers and updating a fixed-size state in each recurrent layer. We introduce CacheUp, which lets the returning model update its cache from its partner's activations without a full forward pass over the missed turns. In Gated DeltaNet layers, the returning model advances its own state by running its recurrence on translated inputs. In full attention layers, we find that the linear maps commonly used to transfer keys and values can shrink key norms and shift attention away from transferred tokens. CacheUp restores key norms per head and sharpens attention within long, repetitive segments. Across three Qwen3.5 pairs and three task groups, CacheUp trails incremental prefill by 1.44 points on average, outperforming all cache transfer baselines. When a larger Qwen3.5 model takes over from a smaller one, CacheUp achieves a $5.13$-$11.80\\times$ speedup in time to first token over incremental prefill on 32K-token histories with 4K or 16K missing tokens.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.4263,
+      "published_at": null,
+      "updated_at": null,
+      "categories": [
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48623v1.pdf",
+      "abs_url": "https://arxiv.org/abs/2612.48623",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48467",
+      "source": "arxiv",
+      "title": "SphereRoute-Nano: Deploying a 63.5 MiB CPU-Native Hypersphere Router for Edge Routing and Local Wiki Retrieval",
+      "authors": [
+        "Wei Zhang"
+      ],
+      "abstract": "arXiv:2612.48467v1 Announce Type: new \nAbstract: Edge agent workbenches and local-first knowledge tools must route user requests across dynamic workflow menus, guard out-of-distribution (OOD) inputs, and support hybrid document recall under tight CPU latency and memory budgets. Single-pass causal-LM routers (e.g., an 800M Q5_K_M model, 568.3 MiB) incur 2.3 s median CPU latency due to O(K) cross-encoding, while loading an unpruned 250k-token multilingual tokenizer alone consumes 278.3 MiB RSS. We present SphereRoute-Nano, a CPU-native bilingual (EN+ZH) hypersphere router built from a vocabulary-pruned multilingual-e5-small backbone (100,213 kept tokens), five core Q8_0 ProtoMoE residual heads plus an optional financial head (62.64 MiB Pure-Neural / 63.53 MiB full Q8_0; 54.48 MiB Q4 ONNX bundle with heads.onnx), and a cosine MenuFamiliarityGate (theta_fam=0.99). Across 24,245 items in 10 suites plus 600 OOD items, Pure-Neural Q8_0 Nano reaches 80.50% micro / 64.43% macro (81.89%/69.86% with +Sym+FPB) and 70.33% OOD accuracy versus 82.38-82.82% micro for 17x-larger same-data BF16 baselines. In controlled host-CPU telemetry, vocabulary pruning cuts tokenizer RSS by 73.8% (+251.5 to +65.9 MiB) and cold-start time by 3.47x, running the full Q4 router in 183.5 MiB RSS with near-constant latency over K=2..255 (27.04-27.09 ms P50) and 95.3 QPS across 8 client threads (12.23-39.03 ms single-stream P50). Reusing the same 29.95 MiB Q4 backbone in a SAG-inspired BM25+RRF (k=60) recipe improves nDCG@10 over BM25 on BEIR SciFact (0.6644 to 0.6820, p=0.125 n.s.), BEIR NFCorpus (0.3108 to 0.3286, p=0.0074), and C-MTEB MMarco-ZH (0.7586 to 0.8886 dense / 0.8457 RRF, p=0.0001) with bit-exact heads.onnx OOD passthrough (max diff 0.0) and 0.7630 AUROC on 600-query SciFact leave-gold-out abstention.",
+      "summary_zh": null,
+      "tldr": "arXiv:2612.48467v1 Announce Type: new \nAbstract: Edge agent workbenches and local-first knowledge tools must route user requests across dynamic workflow menus, guard out-of-distribution (OOD) inputs, and support hybrid document recall under tight CPU latency and memory budgets. Single-pass causal-LM routers (e.g., an 800M Q5_K_M model, 568.3 MiB) incur 2.3 s median CPU latency due to O(K) cross-encoding, while loading an unpruned 250k-token multilingual tokenizer alone consumes 278.3 MiB RSS. We present SphereRoute-Nano, a CPU-native bilingual (EN+ZH) hypersphere router built from a vocabulary-pruned multilingual-e5-small backbone (100,213 kept tokens), five core Q8_0 ProtoMoE residual heads plus an optional financial head (62.64 MiB Pure-Neural / 63.53 MiB full Q8_0; 54.48 MiB Q4 ONNX bundle with heads.onnx), and a cosine MenuFamiliarityGate (theta_fam=0.99). Across 24,245 items in 10 suites plus 600 OOD items, Pure-Neural Q8_0 Nano reaches 80.50% micro / 64.43% macro (81.89%/69.86% with +Sym+FPB) and 70.33% OOD accuracy versus 82.38-82.82% micro for 17x-larger same-data BF16 baselines. In controlled host-CPU telemetry, vocabulary pruning cuts tokenizer RSS by 73.8% (+251.5 to +65.9 MiB) and cold-start time by 3.47x, running the full Q4 router in 183.5 MiB RSS with near-constant latency over K=2..255 (27.04-27.09 ms P50) and 95.3 QPS across 8 client threads (12.23-39.03 ms single-stream P50). Reusing the same 29.95 MiB Q4 backbone in a SAG-inspired BM25+RRF (k=60) recipe improves nDCG@10 over BM25 on BEIR SciFact (0.6644 to 0.6820, p=0.125 n.s.), BEIR NFCorpus (0.3108 to 0.3286, p=0.0074), and C-MTEB MMarco-ZH (0.7586 to 0.8886 dense / 0.8457 RRF, p=0.0001) with bit-exact heads.onnx OOD passthrough (max diff 0.0) and 0.7630 AUROC on 600-query SciFact leave-gold-out abstention.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.LG主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.4194,
+      "published_at": null,
+      "updated_at": null,
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48467v1.pdf",
+      "abs_url": "https://arxiv.org/abs/2612.48467",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48228",
+      "source": "arxiv",
+      "title": "Not Every Loop Needs Every Bit: Adaptive Low-Bit Reuse for Looped Language Models",
+      "authors": [
+        "Xiangyang Yin",
+        "Xingyu Liu",
+        "Yulu An"
+      ],
+      "abstract": "Looped language models store a shared block of weights once but read it repeatedly to generate each token. We study the trade-off between accuracy and the number of weight bits read per token while keeping the stored weights and loop count fixed. We find that the lowest bits of shared weights often make similar corrections to a layer's output across consecutive loops, allowing later loops to reuse an earlier correction without rereading those bits. By choosing when to read the lowest bits and which layers reuse their corrections, EchoQuant enables a single 4-bit model to operate at read budgets between 3 and 4 bits per shared weight per loop. Across four models and three quantization methods, reading all 4 bits in two loops per token instead of every loop reduces shared weight reads by 13.7% on average, with a drop of 0.33 percentage points in mean accuracy. Our GPU implementation achieves up to a $2.80\\times$ decoding speedup over 3-bit Humming.",
+      "summary_zh": null,
+      "tldr": "Looped language models store a shared block of weights once but read it repeatedly to generate each token. We study the trade-off between accuracy and the number of weight bits read per token while keeping the stored weights and loop count fixed. We find that the lowest bits of shared weights often make similar corrections to a layer's output across consecutive loops, allowing later loops to reuse an earlier correction without rereading those bits. By choosing when to read the lowest bits and which layers reuse their corrections, EchoQuant enables a single 4-bit model to operate at read budgets between 3 and 4 bits per shared weight per loop. Across four models and three quantization methods, reading all 4 bits in two loops per token instead of every loop reduces shared weight reads by 13.7% on average, with a drop of 0.33 percentage points in mean accuracy. Our GPU implementation achieves up to a $2.80\\times$ decoding speedup over 3-bit Humming.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI、cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.4186,
+      "published_at": "2026-12-30T11:05:55Z",
+      "updated_at": "2026-12-30T11:05:55Z",
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48228v1",
+      "abs_url": "http://arxiv.org/abs/2612.48228v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.47706",
+      "source": "arxiv",
+      "title": "Train Short, Draft Long: Extending the Prediction Horizon of Block Diffusion Drafters",
+      "authors": [
+        "Jiahao Kuang",
+        "Yuanbin Wu",
+        "Tao Ji"
+      ],
+      "abstract": "Speculative decoding accelerates language model inference by letting a target model verify several tokens from a smaller drafter in parallel. Parallel block diffusion drafters reduce sequential work by proposing an entire block in one backbone pass. However, we find that they can correctly predict tokens beyond their training block size. We introduce DStretch, a training-free method for block-size extrapolation. We propose a carefully designed attention mask that hides the extension from native queries and all later positions from each added query. On SPEED-Bench, extending DSpark and DFlash drafts from seven to fourteen tokens with DStretch increases mean acceptance length by 9.59--15.95% over naive bidirectional extension. Moreover, the accepted native prefix length remains unchanged at almost all starts. With two positions added by DStretch, our five-token DSpark drafter for Qwen3-4B reaches 99.23% of our seven-token drafter's mean acceptance length while using an estimated 20\\% fewer matrix FLOPs per training step.",
+      "summary_zh": null,
+      "tldr": "Speculative decoding accelerates language model inference by letting a target model verify several tokens from a smaller drafter in parallel. Parallel block diffusion drafters reduce sequential work by proposing an entire block in one backbone pass. However, we find that they can correctly predict tokens beyond their training block size. We introduce DStretch, a training-free method for block-size extrapolation. We propose a carefully designed attention mask that hides the extension from native queries and all later positions from each added query. On SPEED-Bench, extending DSpark and DFlash drafts from seven to fourteen tokens with DStretch increases mean acceptance length by 9.59--15.95% over naive bidirectional extension. Moreover, the accepted native prefix length remains unchanged at almost all starts. With two positions added by DStretch, our five-token DSpark drafter for Qwen3-4B reaches 99.23% of our seven-token drafter's mean acceptance length while using an estimated 20\\% fewer matrix FLOPs per training step.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.3864,
+      "published_at": "2026-12-30T04:01:14Z",
+      "updated_at": "2026-12-30T04:01:14Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.47706v1",
+      "abs_url": "http://arxiv.org/abs/2612.47706v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.47240",
+      "source": "arxiv",
+      "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+      "authors": [
+        "Faisal Ladhak",
+        "Shantanu Acharya",
+        "Adi Renduchintala",
+        "Brian Chmiel",
+        "Santiago Akle Serano",
+        "Simeng Sun",
+        "Krishna C Puvvada",
+        "Boris Ginsburg"
+      ],
+      "abstract": "We present Dory2.0, a 4B-parameter looped language model whose accuracy improves with the number of loops per token. Dory2.0 is a hybrid model that combines Gated DeltaProduct and attention layers and applies a shared recurrent block one to four times, allowing a single checkpoint to serve multiple inference compute budgets without adding parameters. Its looping mechanism includes an adaptive-delta update that learns how far each token's hidden state moves in each loop, and loop conditioning that tells the recurrent block its position within the requested loop count. We also introduce depth distillation, a post-training stage in which the model at more loops serves as a teacher for itself at fewer loops, improving the average score at every loop count, with the largest gain at one loop. Across 13 benchmarks, increasing the loop count from one to four raises Dory2.0's average score from 43.3 to 58.6, on par with a model that has almost 9x as many total parameters, while reducing output length by 44%. To improve inference efficiency, we apply last-loop KV caching, which keeps attention KV memory at its one-loop size, and self-speculative decoding, which achieves up to 1.78x the decode throughput of standard four-loop decoding using the same checkpoint. We release Dory2.0 weights in BF16, NVFP4, and GGUF formats.",
+      "summary_zh": null,
+      "tldr": "We present Dory2.0, a 4B-parameter looped language model whose accuracy improves with the number of loops per token. Dory2.0 is a hybrid model that combines Gated DeltaProduct and attention layers and applies a shared recurrent block one to four times, allowing a single checkpoint to serve multiple inference compute budgets without adding parameters. Its looping mechanism includes an adaptive-delta update that learns how far each token's hidden state moves in each loop, and loop conditioning that tells the recurrent block its position within the requested loop count. We also introduce depth distillation, a post-training stage in which the model at more loops serves as a teacher for itself at fewer loops, improving the average score at every loop count, with the largest gain at one loop. Across 13 benchmarks, increasing the loop count from one to four raises Dory2.0's average score from 43.3 to 58.6, on par with a model that has almost 9x as many total parameters, while reducing output length by 44%. To improve inference efficiency, we apply last-loop KV caching, which keeps attention KV memory at its one-loop size, and self-speculative decoding, which achieves up to 1.78x the decode throughput of standard four-loop decoding using the same checkpoint. We release Dory2.0 weights in BF16, NVFP4, and GGUF formats.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.3769,
+      "published_at": "2026-12-29T19:02:41Z",
+      "updated_at": "2026-12-29T19:02:41Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.47240v1",
+      "abs_url": "http://arxiv.org/abs/2612.47240v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48768",
+      "source": "arxiv",
+      "title": "Simeron Recall pairs dual-plane retrieval with encrypted and one-bit memory",
+      "authors": [
+        "Konstantinos Sarantinos",
+        "Gregory Sarantinos"
+      ],
+      "abstract": "Language models keep their weights fixed after pretraining and cannot absorb new documents on their own. Continued fine-tuning and weight editing risk overwriting earlier skills and leave traces after deletion, and standard retrieval systems store readable text beside large dense indexes and external rerankers. Here we separate query routing and native reranking from payload storage to test how much performance comes from neural weights and how much comes from the surrounding index. Simeron Recall pairs Haar-rotated spherical codes, keyed lexical Bloom filters and frozen-model reranking with two interchangeable stores, an authenticated compressed vault and a phase-locked binary weight bank. Within linear weight superposition, Bussgang sign quantization lets wider binary weights outperform higher-precision banks at every fixed byte budget. Evaluated on SQuAD, Wikipedia, six official BEIR benchmarks, long-context retrieval and a million stored facts, the two backends expose a sharp storage boundary. Replacing the binary bank with the compressed vault preserves retrieval and question-answering accuracy in a much smaller file, while outperforming weighted SQLite full-text stores on four open embedders in both accuracy and same-CPU server latency with zero plaintext leaks. Prompt-bucketed reranking runs faster than gigabyte cross-encoders on compiled GPUs, though generic relevance prompts hurt counter-argument retrieval on ArguAna. Default bucketed writes and CPU scans remain slower than unencrypted single-row updates and larger graph indexes, and reranking dips slightly on an older seven-billion model.",
+      "summary_zh": null,
+      "tldr": "Language models keep their weights fixed after pretraining and cannot absorb new documents on their own. Continued fine-tuning and weight editing risk overwriting earlier skills and leave traces after deletion, and standard retrieval systems store readable text beside large dense indexes and external rerankers. Here we separate query routing and native reranking from payload storage to test how much performance comes from neural weights and how much comes from the surrounding index. Simeron Recall pairs Haar-rotated spherical codes, keyed lexical Bloom filters and frozen-model reranking with two interchangeable stores, an authenticated compressed vault and a phase-locked binary weight bank. Within linear weight superposition, Bussgang sign quantization lets wider binary weights outperform higher-precision banks at every fixed byte budget. Evaluated on SQuAD, Wikipedia, six official BEIR benchmarks, long-context retrieval and a million stored facts, the two backends expose a sharp storage boundary. Replacing the binary bank with the compressed vault preserves retrieval and question-answering accuracy in a much smaller file, while outperforming weighted SQLite full-text stores on four open embedders in both accuracy and same-CPU server latency with zero plaintext leaks. Prompt-bucketed reranking runs faster than gigabyte cross-encoders on compiled GPUs, though generic relevance prompts hurt counter-argument retrieval on ArguAna. Default bucketed writes and CPU scans remain slower than unencrypted single-row updates and larger graph indexes, and reranking dips slightly on an older seven-billion model.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.3758,
+      "published_at": "2026-12-30T16:20:24Z",
+      "updated_at": "2026-12-30T16:20:24Z",
+      "categories": [
+        "cs.LG",
+        "cs.CL",
+        "cs.IR"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.CL",
+        "cs.IR"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48768v1",
+      "abs_url": "http://arxiv.org/abs/2612.48768v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48999",
+      "source": "arxiv",
+      "title": "Reprise: Adapting Post-Trained Reasoning Language Models for Looping",
+      "authors": [
+        "Miles Williams",
+        "Rui Li",
+        "Young D. Kwon",
+        "Stylianos I. Venieris"
+      ],
+      "abstract": "Looping offers a parameter-efficient approach for scaling language models. Through repeatedly applying a range of layers in latent space, the computational depth of the model can be expanded without increasing the model size. However, prior work primarily focuses on either training looped language models from scratch or adapting pre-trained base models. Training from scratch requires enormous computational resources, while adapting base models fails to meet the performance of post-trained models. Instead, we present Reprise, a novel approach to convert existing language models into looped models. To the best of our knowledge, this is the first approach to adapt existing post-trained reasoning language models into looped models that outperform them on challenging reasoning tasks. Reprise comprises (1) Loop Residual Injection, an architectural mechanism to enable looping within existing models, and (2) Initial-policy Distillation, a training method to adapt models via distillation on their own reasoning traces. Across a diverse suite of reasoning benchmarks, our approach improves average accuracy by 10.5 points over Qwen3-0.6B and 5.0 points over Qwen3-1.7B.",
+      "summary_zh": null,
+      "tldr": "Looping offers a parameter-efficient approach for scaling language models. Through repeatedly applying a range of layers in latent space, the computational depth of the model can be expanded without increasing the model size. However, prior work primarily focuses on either training looped language models from scratch or adapting pre-trained base models. Training from scratch requires enormous computational resources, while adapting base models fails to meet the performance of post-trained models. Instead, we present Reprise, a novel approach to convert existing language models into looped models. To the best of our knowledge, this is the first approach to adapt existing post-trained reasoning language models into looped models that outperform them on challenging reasoning tasks. Reprise comprises (1) Loop Residual Injection, an architectural mechanism to enable looping within existing models, and (2) Initial-policy Distillation, a training method to adapt models via distillation on their own reasoning traces. Across a diverse suite of reasoning benchmarks, our approach improves average accuracy by 10.5 points over Qwen3-0.6B and 5.0 points over Qwen3-1.7B.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.3398,
+      "published_at": "2026-12-30T18:00:00Z",
+      "updated_at": "2026-12-30T18:00:00Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48999v1",
+      "abs_url": "http://arxiv.org/abs/2612.48999v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48986",
+      "source": "arxiv",
+      "title": "Letting LLMs' Own Predictions Guide Context Compression through Attention Write Projections",
+      "authors": [
+        "Yong Zhang",
+        "Zhuochun Li",
+        "Kainan Liu",
+        "Zhigen Li",
+        "Ning Cheng",
+        "Yun Zhu",
+        "Yanmeng Wang",
+        "Shaojun Wang",
+        "Jing Xiao"
+      ],
+      "abstract": "Context compression shortens the inputs of large language models (LLMs) while preserving task-relevant information. Attention weights indicate where a model attends but reveal little about what it writes into the residual stream or how these writes relate to its prediction. Among sentences with similarly strong attention writes, we find that those more aligned with the model's prediction are more likely to contain supporting evidence. We propose WriteAlign, a training-free compressor that projects each write onto the gradient of the most likely next token's log probability with respect to the LM-head input. Since projections of either sign can capture evidence, WriteAlign sums their absolute values across heads and layers to avoid cancellation. Scoring requires one prefill per context window without backpropagation or decoding. At a 1,500-token budget, WriteAlign-4B ranks first on LongBench with two of three readers. With Qwen2.5-7B-Instruct, it reduces mean end-to-end time to first token (TTFT) by 15% on 4K-32K inputs while scoring 37.23 versus 36.61 for full context.",
+      "summary_zh": null,
+      "tldr": "Context compression shortens the inputs of large language models (LLMs) while preserving task-relevant information. Attention weights indicate where a model attends but reveal little about what it writes into the residual stream or how these writes relate to its prediction. Among sentences with similarly strong attention writes, we find that those more aligned with the model's prediction are more likely to contain supporting evidence. We propose WriteAlign, a training-free compressor that projects each write onto the gradient of the most likely next token's log probability with respect to the LM-head input. Since projections of either sign can capture evidence, WriteAlign sums their absolute values across heads and layers to avoid cancellation. Scoring requires one prefill per context window without backpropagation or decoding. At a 1,500-token budget, WriteAlign-4B ranks first on LongBench with two of three readers. With Qwen2.5-7B-Instruct, it reduces mean end-to-end time to first token (TTFT) by 15% on 4K-32K inputs while scoring 37.23 versus 36.61 for full context.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.3379,
+      "published_at": "2026-12-30T17:56:21Z",
+      "updated_at": "2026-12-30T17:56:21Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48986v1",
+      "abs_url": "http://arxiv.org/abs/2612.48986v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.49111",
+      "source": "arxiv",
+      "title": "Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models",
+      "authors": [
+        "Tongyao Zhu",
+        "Wai Hong Teh",
+        "Timothy Baldwin",
+        "Min-Yen Kan"
+      ],
+      "abstract": "Looped language models scale test-time computation by repeatedly applying a block of transformer layers. Despite weight sharing across loops, we find that a model can recall seemingly forgotten facts by running for fewer or more loops. On TOFU, negative preference optimization (NPO) induces forgetting at whichever loop we supervise in Ouro-2.6B, but not at all four loops. Even when we inject and unlearn facts only at loop 4, some remain accessible at loop 1. We observe uneven forgetting across loops with four different unlearning objectives and in four of the five model families we study. This phenomenon also extends to knowledge acquired during pretraining. Our controlled experiments show that weight sharing facilitates cross-loop transfer. However, on Ouro, forgetting at the final loop builds up over successive applications of the updated block. We propose LoopNPO, which averages NPO losses at selected loops. On Ouro-2.6B, LoopNPO achieves consistent forgetting across all four loops and outperforms last-loop NPO on the TOFU retain set. On Huginn, supervising only loops 1, 2, 4 and 8 induces forgetting across all 64 loops, saving 62% in GPU time compared to NPO at loop 32. We therefore suggest supervising a few early loops and one deeper loop during unlearning, and evaluating forgetting at every loop users can query.",
+      "summary_zh": null,
+      "tldr": "Looped language models scale test-time computation by repeatedly applying a block of transformer layers. Despite weight sharing across loops, we find that a model can recall seemingly forgotten facts by running for fewer or more loops. On TOFU, negative preference optimization (NPO) induces forgetting at whichever loop we supervise in Ouro-2.6B, but not at all four loops. Even when we inject and unlearn facts only at loop 4, some remain accessible at loop 1. We observe uneven forgetting across loops with four different unlearning objectives and in four of the five model families we study. This phenomenon also extends to knowledge acquired during pretraining. Our controlled experiments show that weight sharing facilitates cross-loop transfer. However, on Ouro, forgetting at the final loop builds up over successive applications of the updated block. We propose LoopNPO, which averages NPO losses at selected loops. On Ouro-2.6B, LoopNPO achieves consistent forgetting across all four loops and outperforms last-loop NPO on the TOFU retain set. On Huginn, supervising only loops 1, 2, 4 and 8 induces forgetting across all 64 loops, saving 62% in GPU time compared to NPO at loop 32. We therefore suggest supervising a few early loops and one deeper loop during unlearning, and evaluating forgetting at every loop users can query.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.3346,
+      "published_at": "2026-12-30T18:50:05Z",
+      "updated_at": "2026-12-30T18:50:05Z",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.49111v1",
+      "abs_url": "http://arxiv.org/abs/2612.49111v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.47560",
+      "source": "arxiv",
+      "title": "Preserving Action Supervision in Long Agent Trajectories with Summary--Witness Compression",
+      "authors": [
+        "Tai An",
+        "Lianrun Zhang",
+        "Yifei Yang",
+        "Yicheng Shan",
+        "Weihua Chen",
+        "Wei Tang"
+      ],
+      "abstract": "Long agentic trajectories make supervised fine-tuning expensive because history grows faster than useful supervision. We conduct our experiments in agentic SFT and introduce Summary--Witness, a causal history-compression algorithm that rewrites retired tool history into a compact state Summary and source-grounded Witness excerpts, while keeping recent interactions and their supervision targets available. The Summary+Witness combination is the strongest compressed strategy in our comparison: Summary+WitnessFill-2,048 attains the highest joint average while matching or exceeding the 256K full-history reference when all rounds are averaged. On a node with 16 Huawei accelerators running the TorchTurbo post-training engine, the 64K run uses SP4/DP4 and the 256K run uses SP8/DP2. Under this paired setup, the paired 64K run uses 46.37 GiB per device versus 52.91 GiB for full history, while training takes 4.169 versus 4.108 hours. These results make structured history compression a practical heuristic for larger-model post-training: when memory is constrained, a shorter training window can reduce peak memory while retaining downstream performance at nearly unchanged wall-clock cost.",
+      "summary_zh": null,
+      "tldr": "Long agentic trajectories make supervised fine-tuning expensive because history grows faster than useful supervision. We conduct our experiments in agentic SFT and introduce Summary--Witness, a causal history-compression algorithm that rewrites retired tool history into a compact state Summary and source-grounded Witness excerpts, while keeping recent interactions and their supervision targets available. The Summary+Witness combination is the strongest compressed strategy in our comparison: Summary+WitnessFill-2,048 attains the highest joint average while matching or exceeding the 256K full-history reference when all rounds are averaged. On a node with 16 Huawei accelerators running the TorchTurbo post-training engine, the 64K run uses SP4/DP4 and the 256K run uses SP8/DP2. Under this paired setup, the paired 64K run uses 46.37 GiB per device versus 52.91 GiB for full history, while training takes 4.169 versus 4.108 hours. These results make structured history compression a practical heuristic for larger-model post-training: when memory is constrained, a shorter training window can reduce peak memory while retaining downstream performance at nearly unchanged wall-clock cost.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.3118,
+      "published_at": "2026-12-30T01:35:57Z",
+      "updated_at": "2026-12-30T01:35:57Z",
+      "categories": [
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.47560v1",
+      "abs_url": "http://arxiv.org/abs/2612.47560v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48608",
+      "source": "arxiv",
+      "title": "SPINE: A 3D-Stacked, Private Near-Memory Architecture for On-Robot Multi-Rate VLA Inference",
+      "authors": [
+        "Weikai Xu, Bohan Li, Yuan Xie"
+      ],
+      "abstract": "arXiv:2612.48608v1 Announce Type: new \nAbstract: Dual-system vision-language-action (VLA) policies pair a slow vision-language model (VLM) as System 2 (S2) with a fast action generator as System 1 (S1). However, running both in parallel on one GPU incurs severe shared-DRAM bandwidth contention even under compute partitioning, stalling S1 execution and causing deadline misses. Moreover, each S1 call is bound by both memory bandwidth and compute to repeatedly stream and process all weights, and merely accelerating S1 cannot resolve stale visual context between S2 updates due to costly per-call recomputation from new images. To address these challenges, we propose SPINE, a 3D-stacked, private near-memory architecture that partitions memory by rate class, much as the spinal cord closes fast reflex loops without waiting for the brain. SPINE keeps S2 on the GPU and its DRAM, while isolating the weights of S1 and the context handed off by S2 in a private hybrid-bonded 3D-stacked DRAM with dedicated high bandwidth. Meanwhile, it integrates a dataflow-sized engine of weight-streaming matrix tiles and vector units on the logic die, executing entire S1 calls locally with deadline-driven multi-head scheduling. Furthermore, a low-rank visual refresh algorithm is co-designed to update the handed-off context from new camera frames on the same engine, eliminating repeated S2 computation. Comprehensive system evaluation using a simulator validated on Jetson AGX Thor shows that SPINE with visual refresh delivers 3.8-7.0x the call rate at 3.0-6.9x lower energy per call than baselines, along with up to 21.4% higher success rate on dynamic tasks, indicating its great potential for future embodied AI infrastructure.",
+      "summary_zh": null,
+      "tldr": "arXiv:2612.48608v1 Announce Type: new \nAbstract: Dual-system vision-language-action (VLA) policies pair a slow vision-language model (VLM) as System 2 (S2) with a fast action generator as System 1 (S1). However, running both in parallel on one GPU incurs severe shared-DRAM bandwidth contention even under compute partitioning, stalling S1 execution and causing deadline misses. Moreover, each S1 call is bound by both memory bandwidth and compute to repeatedly stream and process all weights, and merely accelerating S1 cannot resolve stale visual context between S2 updates due to costly per-call recomputation from new images. To address these challenges, we propose SPINE, a 3D-stacked, private near-memory architecture that partitions memory by rate class, much as the spinal cord closes fast reflex loops without waiting for the brain. SPINE keeps S2 on the GPU and its DRAM, while isolating the weights of S1 and the context handed off by S2 in a private hybrid-bonded 3D-stacked DRAM with dedicated high bandwidth. Meanwhile, it integrates a dataflow-sized engine of weight-streaming matrix tiles and vector units on the logic die, executing entire S1 calls locally with deadline-driven multi-head scheduling. Furthermore, a low-rank visual refresh algorithm is co-designed to update the handed-off context from new camera frames on the same engine, eliminating repeated S2 computation. Comprehensive system evaluation using a simulator validated on Jetson AGX Thor shows that SPINE with visual refresh delivers 3.8-7.0x the call rate at 3.0-6.9x lower energy per call than baselines, along with up to 21.4% higher success rate on dynamic tasks, indicating its great potential for future embodied AI infrastructure.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AR主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.3023,
+      "published_at": null,
+      "updated_at": null,
+      "categories": [
+        "cs.AR"
+      ],
+      "keywords": [
+        "cs.AR"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48608v1.pdf",
+      "abs_url": "https://arxiv.org/abs/2612.48608",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48093",
+      "source": "arxiv",
+      "title": "Loop Connections: Improving In-Context Learning with Layer-Wise Memory",
+      "authors": [
+        "Xianhe Chen",
+        "Hao Chen",
+        "Yucheng Xia",
+        "Yihong Dong"
+      ],
+      "abstract": "Looped Transformers (LTs) have proven effective for both in-context linear regression and language modelling. Standard LTs repeatedly apply the same layers and accumulate their updates in a shared hidden state. This design presents two challenges. (i) In linear regression, subsequent loops can no longer access each layer's gradient update separately. (ii) In language modelling, updates from the same layer tend to align across loops, leading to excessive growth of hidden-state norms. We introduce the Looped Transformer with Loop Connection (LT-LC), which directly links each layer's update in one loop to its input in the next. LT-LC enables momentum-based optimisation in linear regression and encourages iterative refinement in language modelling. We prove that LT-LC can achieve lower population risk and faster training than standard LTs in linear regression, and derive an upper bound on hidden-state norms. Experiments on numerical in-context learning and language modelling tasks demonstrate that LT-LC improves both predictive performance and training efficiency with minimal computational overhead.",
+      "summary_zh": null,
+      "tldr": "Looped Transformers (LTs) have proven effective for both in-context linear regression and language modelling. Standard LTs repeatedly apply the same layers and accumulate their updates in a shared hidden state. This design presents two challenges. (i) In linear regression, subsequent loops can no longer access each layer's gradient update separately. (ii) In language modelling, updates from the same layer tend to align across loops, leading to excessive growth of hidden-state norms. We introduce the Looped Transformer with Loop Connection (LT-LC), which directly links each layer's update in one loop to its input in the next. LT-LC enables momentum-based optimisation in linear regression and encourages iterative refinement in language modelling. We prove that LT-LC can achieve lower population risk and faster training than standard LTs in linear regression, and derive an upper bound on hidden-state norms. Experiments on numerical in-context learning and language modelling tasks demonstrate that LT-LC improves both predictive performance and training efficiency with minimal computational overhead.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.AI主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.2925,
+      "published_at": "2026-12-30T09:34:52Z",
+      "updated_at": "2026-12-30T09:34:52Z",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48093v1",
+      "abs_url": "http://arxiv.org/abs/2612.48093v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.47959",
+      "source": "arxiv",
+      "title": "SparseMem: LLM-Free Sparse Retrieval for Long-Term Conversational Agent Memory",
+      "authors": [
+        "Zhizhuo Yin",
+        "Yuyang Wang",
+        "Pan Hui"
+      ],
+      "abstract": "Long-term memory for conversational agents can be formulated as retrieval under a budget, which selects evidence for a question from an extensive history. However, evidence is not always semantically similar to the question, so retrieval requires both semantic and structural information, including long-range relations between topically related turns and local relations between neighboring turns. Existing methods generally extract high-quality structural information with large language models (LLMs) at high cost, whereas efficient alternatives based on dense similarity or keywords miss much indirect evidence. To address this problem, we propose SparseMem, which builds semantic and structural memory from shared learned sparse representations without LLM calls. It encodes each turn as sparsely weighted semantic units that support semantic matching and expose structure: shared units capture long-range relations, while complementary units in neighboring turns capture local relations. Associative retrieval and local contextual matching exploit these relations to recover indirect evidence, which is organized within the budget. Experiments demonstrate that SparseMem outperforms state-of-the-art memory methods on LoCoMo and BEAM 100K, with average relative gains of 9.4\\% in evidence recall and 5.3\\% in answer quality. It also performs comparably to them on LongMemEval. Meanwhile, it builds memory 150 to 3,600 times faster than LLM-based methods.",
+      "summary_zh": null,
+      "tldr": "Long-term memory for conversational agents can be formulated as retrieval under a budget, which selects evidence for a question from an extensive history. However, evidence is not always semantically similar to the question, so retrieval requires both semantic and structural information, including long-range relations between topically related turns and local relations between neighboring turns. Existing methods generally extract high-quality structural information with large language models (LLMs) at high cost, whereas efficient alternatives based on dense similarity or keywords miss much indirect evidence. To address this problem, we propose SparseMem, which builds semantic and structural memory from shared learned sparse representations without LLM calls. It encodes each turn as sparsely weighted semantic units that support semantic matching and expose structure: shared units capture long-range relations, while complementary units in neighboring turns capture local relations. Associative retrieval and local contextual matching exploit these relations to recover indirect evidence, which is organized within the budget. Experiments demonstrate that SparseMem outperforms state-of-the-art memory methods on LoCoMo and BEAM 100K, with average relative gains of 9.4\\% in evidence recall and 5.3\\% in answer quality. It also performs comparably to them on LongMemEval. Meanwhile, it builds memory 150 to 3,600 times faster than LLM-based methods.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.IR主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.2617,
+      "published_at": "2026-12-30T07:59:30Z",
+      "updated_at": "2026-12-30T07:59:30Z",
+      "categories": [
+        "cs.CL",
+        "cs.IR"
+      ],
+      "keywords": [
+        "cs.CL",
+        "cs.IR"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.47959v1",
+      "abs_url": "http://arxiv.org/abs/2612.47959v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.47585",
+      "source": "arxiv",
+      "title": "Recovering Pruned MoEs by Adapting Expert Outputs",
+      "authors": [
+        "Fufang Wen",
+        "Xiaoyu Dong",
+        "Yujie Chen",
+        "Zheng Fang",
+        "Guanlin Li",
+        "Chenbo Zeng",
+        "Haotong Qin"
+      ],
+      "abstract": "Pruning experts reduces the memory footprint of mixture-of-experts language models but can sharply reduce arithmetic accuracy. We study where to allocate a fixed recovery budget. Training one vector per retained expert matches the router's parameter count. We use next-token knowledge distillation (KD) to learn channel scales or rank-one corrections and merge them into the expert weights before inference. With learning rates tuned separately, both expert output updates outperform router-only distillation (Router KD) in every paired run on GSM8K and SVAMP across three heavily pruned models. On OLMoE, Rank-one KD gains 20.9 percentage points over Router KD on held-out GSM8K questions. For arithmetic recovery, we recommend Channel KD on Qwen3 for its simplicity and parameter-matched low-rank adaptation (Matched LoRA) on OLMoE for higher accuracy. Transfer beyond arithmetic depends on the model, task and learning rate.",
+      "summary_zh": null,
+      "tldr": "Pruning experts reduces the memory footprint of mixture-of-experts language models but can sharply reduce arithmetic accuracy. We study where to allocate a fixed recovery budget. Training one vector per retained expert matches the router's parameter count. We use next-token knowledge distillation (KD) to learn channel scales or rank-one corrections and merge them into the expert weights before inference. With learning rates tuned separately, both expert output updates outperform router-only distillation (Router KD) in every paired run on GSM8K and SVAMP across three heavily pruned models. On OLMoE, Rank-one KD gains 20.9 percentage points over Router KD on held-out GSM8K questions. For arithmetic recovery, we recommend Channel KD on Qwen3 for its simplicity and parameter-matched low-rank adaptation (Matched LoRA) on OLMoE for higher accuracy. Transfer beyond arithmetic depends on the model, task and learning rate.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG、cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.1969,
+      "published_at": "2026-12-30T02:07:16Z",
+      "updated_at": "2026-12-30T02:07:16Z",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.47585v1",
+      "abs_url": "http://arxiv.org/abs/2612.47585v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48596",
+      "source": "arxiv",
+      "title": "Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System",
+      "authors": [
+        "Jinwoo Park, Hyunjoon Cho, Eunjin Baek, Giseong Kim, Gwangin Kim, Kyeongmin Kim, Hyunwoo Ahn, Haseung Bong, Eunhoo Lee, Changsu Kim"
+      ],
+      "abstract": "arXiv:2612.48596v1 Announce Type: new \nAbstract: Agents now run long tasks in turns, one LLM reply after another, and every turn adds frontier-model tokens to the cost of a task. The frontier model alone solves the most tasks at the highest cost, and a small model alone is cheap but solves fewer of them. Our insight is that the two models should scale in opposite directions within each turn, the frontier model down and the small model up. We present TokenArb, a training-free serving system that raises the intelligence per dollar by offloading part of the frontier model's decode to small-model deployments with asymmetric test-time scaling. The frontier model opens each turn and keeps writing while it is uncertain. Then, the small model generates the remainder in several parallel attempts, and the first valid one is committed without a judge. TokenArb runs as a deployment overlay on any pair of frontier and small models that a provider already serves. Across two open-weight frontier models, two small models and two agentic benchmarks, TokenArb is 34-65% cheaper per task than the frontier model alone and solves 85.1-99.5% as many tasks, which corresponds to 1.4-2.9x as many solved tasks per dollar.",
+      "summary_zh": null,
+      "tldr": "arXiv:2612.48596v1 Announce Type: new \nAbstract: Agents now run long tasks in turns, one LLM reply after another, and every turn adds frontier-model tokens to the cost of a task. The frontier model alone solves the most tasks at the highest cost, and a small model alone is cheap but solves fewer of them. Our insight is that the two models should scale in opposite directions within each turn, the frontier model down and the small model up. We present TokenArb, a training-free serving system that raises the intelligence per dollar by offloading part of the frontier model's decode to small-model deployments with asymmetric test-time scaling. The frontier model opens each turn and keeps writing while it is uncertain. Then, the small model generates the remainder in several parallel attempts, and the first valid one is committed without a judge. TokenArb runs as a deployment overlay on any pair of frontier and small models that a provider already serves. Across two open-weight frontier models, two small models and two agentic benchmarks, TokenArb is 34-65% cheaper per task than the frontier model alone and solves 85.1-99.5% as many tasks, which corresponds to 1.4-2.9x as many solved tasks per dollar.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AI、cs.DC主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.196,
+      "published_at": null,
+      "updated_at": null,
+      "categories": [
+        "cs.AI",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.AI",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48596v1.pdf",
+      "abs_url": "https://arxiv.org/abs/2612.48596",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48432",
+      "source": "arxiv",
+      "title": "PhysCache: Training-Free Physics-Aware KV Cache Compression for Spatiotemporal Forecasting",
+      "authors": [
+        "Keonvin Park",
+        "Yeonseok Lee"
+      ],
+      "abstract": "Transformer-based spatiotemporal forecasting models have demonstrated substantial potential for learning complex physical dynamics, yet their deployment remains constrained by the growing memory and computational costs of key-value (KV) caches during long-horizon autoregressive inference. Existing KV cache compression methods predominantly rely on attention statistics, token recency, or representation redundancy, without explicitly considering underlying physical dynamics. Consequently, they may discard physically informative representations essential for accurate long-term forecasting.\n  We propose PhysCache, a training-free physics-aware KV cache compression framework that incorporates physical inductive biases into inference-time memory management without modifying model parameters or requiring additional training. PhysCache integrates temporal variations, spatial gradients, governing-equation residuals, and attention-based relevance to selectively retain physically informative tokens under constrained memory budgets. By accounting for the dynamical significance of historical representations, PhysCache aims to preserve predictive accuracy and physical consistency while reducing memory consumption and attention computation.\n  The framework operates on pretrained causal spatiotemporal Transformers without additional training or architectural modification. We establish an evaluation framework across diverse physical systems to investigate accuracy-efficiency trade-offs under varying cache budgets, focusing on long-horizon forecasting, physical consistency, and computational scalability. By extending physical inductive biases from training-time learning to inference-time resource allocation, PhysCache introduces a new perspective on efficient scientific machine learning, in which physical knowledge guides not only what neural networks learn but also what they remember during inference.",
+      "summary_zh": null,
+      "tldr": "Transformer-based spatiotemporal forecasting models have demonstrated substantial potential for learning complex physical dynamics, yet their deployment remains constrained by the growing memory and computational costs of key-value (KV) caches during long-horizon autoregressive inference. Existing KV cache compression methods predominantly rely on attention statistics, token recency, or representation redundancy, without explicitly considering underlying physical dynamics. Consequently, they may discard physically informative representations essential for accurate long-term forecasting.\n  We propose PhysCache, a training-free physics-aware KV cache compression framework that incorporates physical inductive biases into inference-time memory management without modifying model parameters or requiring additional training. PhysCache integrates temporal variations, spatial gradients, governing-equation residuals, and attention-based relevance to selectively retain physically informative tokens under constrained memory budgets. By accounting for the dynamical significance of historical representations, PhysCache aims to preserve predictive accuracy and physical consistency while reducing memory consumption and attention computation.\n  The framework operates on pretrained causal spatiotemporal Transformers without additional training or architectural modification. We establish an evaluation framework across diverse physical systems to investigate accuracy-efficiency trade-offs under varying cache budgets, focusing on long-horizon forecasting, physical consistency, and computational scalability. By extending physical inductive biases from training-time learning to inference-time resource allocation, PhysCache introduces a new perspective on efficient scientific machine learning, in which physical knowledge guides not only what neural networks learn but also what they remember during inference.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.1789,
+      "published_at": "2026-12-30T13:21:03Z",
+      "updated_at": "2026-12-30T13:21:03Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48432v1",
+      "abs_url": "http://arxiv.org/abs/2612.48432v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.47510",
+      "source": "arxiv",
+      "title": "Foresighter: Thinking Beyond the Next Token",
+      "authors": [
+        "Zihan Shao",
+        "Siyu Chen",
+        "Xuyuan Xiong",
+        "Jianliang He",
+        "Fengzhuo Zhang",
+        "Zhuoran Yang"
+      ],
+      "abstract": "Reusing a language model's layers lets us scale test-time compute without increasing its parameter count. Looped Transformers spend this extra computation revisiting the current position, often retaining a separate key-value (KV) history for each pass. We ask whether looking one token further ahead can help the model choose among plausible next tokens. We introduce Foresighter, which forms a soft draft of the next token. We condition a second pass through the same backbone on this draft and train it to predict what follows, a natural extension of autoregressive pretraining. The refiner uses this forecast twice, first to choose the next token and then to predict what follows the chosen token. The foresight pass reuses the prefix KV and discards its temporary KV, avoiding a second backbone history. With full-parameter supervised fine-tuning (SFT) of Qwen3.5-2B, Foresighter improves mean accuracy on 22 tasks by 0.97 percentage points over standard SFT and 1.48 points over looping with shared KV. The gains extend to dense and mixture-of-experts (MoE) pretraining. At comparable estimated forward compute, our dense model comes within 0.09 points of direct looping with roughly half its persistent KV. In Qwen and MoE, swapping forecasts between contexts lowers next-token accuracy, with a larger drop for the current forecast than for the previous one.",
+      "summary_zh": null,
+      "tldr": "Reusing a language model's layers lets us scale test-time compute without increasing its parameter count. Looped Transformers spend this extra computation revisiting the current position, often retaining a separate key-value (KV) history for each pass. We ask whether looking one token further ahead can help the model choose among plausible next tokens. We introduce Foresighter, which forms a soft draft of the next token. We condition a second pass through the same backbone on this draft and train it to predict what follows, a natural extension of autoregressive pretraining. The refiner uses this forecast twice, first to choose the next token and then to predict what follows the chosen token. The foresight pass reuses the prefix KV and discards its temporary KV, avoiding a second backbone history. With full-parameter supervised fine-tuning (SFT) of Qwen3.5-2B, Foresighter improves mean accuracy on 22 tasks by 0.97 percentage points over standard SFT and 1.48 points over looping with shared KV. The gains extend to dense and mixture-of-experts (MoE) pretraining. At comparable estimated forward compute, our dense model comes within 0.09 points of direct looping with roughly half its persistent KV. In Qwen and MoE, swapping forecasts between contexts lowers next-token accuracy, with a larger drop for the current forecast than for the previous one.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.1472,
+      "published_at": "2026-12-30T00:25:59Z",
+      "updated_at": "2026-12-30T00:25:59Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.47510v1",
+      "abs_url": "http://arxiv.org/abs/2612.47510v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48007",
+      "source": "arxiv",
+      "title": "Scale as You Need: An Energy-Efficient NPU with Runtime-Scalable Quality Across the Full Datapath",
+      "authors": [
+        "Arghadip Das",
+        "Arnab Raha",
+        "Shamik Kundu",
+        "Amit Agarwal",
+        "Mark Anders",
+        "Deepak Mathaikutty",
+        "Vijay Raghunathan"
+      ],
+      "abstract": "AI model architectures and number formats are diversifying, and edge and client platforms run these models on neural processing units (NPUs). Reduced precision saves energy, but models differ in the precision they tolerate, so the NPU must make its precision configurable. NPU designs make mainly the multiply-accumulate (MAC) array configurable, but the load and store units, scale unit, accumulator, and post-processing module are over-designed for the most demanding model. These modules and their on-chip memory accesses consume more energy than the MAC array, and their precision also determines the output quality. Every module must therefore be configurable at runtime, at little cost and within the application's quality degradation bound. Per-layer settings can save more, but the configuration space then grows exponentially, and each configuration's loss is measurable only on the full model. We propose QuNPU, a holistically designed NPU in which every module scales its precision at runtime while retaining an exact mode at full precision. Low-cost logic at each module input clears low-order operand bits or compresses the stored activations. Activations stored with fewer bits also let the MAC array clear their unused low-order bits with almost no further loss. We further propose QTune, which selects the precision of every module on every layer to save the most energy within the bound. This selection uses losses measured on a calibration set and is certified statistically on a test set. We integrate QuNPU into a client NPU in a 7 nm process design kit and evaluate it on prompt processing and image classification without retraining. With 3.8% more logic area, QuNPU saves 5.3% to 34.6% of the over-designed NPU's datapath energy within a 0.5% bound and 6.3% to 35.2% within a 1% bound. At bounds of 0.5% to 5%, QuNPU saves 4.3% to 26% more than an NPU that configures only its MAC array.",
+      "summary_zh": null,
+      "tldr": "AI model architectures and number formats are diversifying, and edge and client platforms run these models on neural processing units (NPUs). Reduced precision saves energy, but models differ in the precision they tolerate, so the NPU must make its precision configurable. NPU designs make mainly the multiply-accumulate (MAC) array configurable, but the load and store units, scale unit, accumulator, and post-processing module are over-designed for the most demanding model. These modules and their on-chip memory accesses consume more energy than the MAC array, and their precision also determines the output quality. Every module must therefore be configurable at runtime, at little cost and within the application's quality degradation bound. Per-layer settings can save more, but the configuration space then grows exponentially, and each configuration's loss is measurable only on the full model. We propose QuNPU, a holistically designed NPU in which every module scales its precision at runtime while retaining an exact mode at full precision. Low-cost logic at each module input clears low-order operand bits or compresses the stored activations. Activations stored with fewer bits also let the MAC array clear their unused low-order bits with almost no further loss. We further propose QTune, which selects the precision of every module on every layer to save the most energy within the bound. This selection uses losses measured on a calibration set and is certified statistically on a test set. We integrate QuNPU into a client NPU in a 7 nm process design kit and evaluate it on prompt processing and image classification without retraining. With 3.8% more logic area, QuNPU saves 5.3% to 34.6% of the over-designed NPU's datapath energy within a 0.5% bound and 6.3% to 35.2% within a 1% bound. At bounds of 0.5% to 5%, QuNPU saves 4.3% to 26% more than an NPU that configures only its MAC array.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.AR主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.1197,
+      "published_at": "2026-12-30T08:38:02Z",
+      "updated_at": "2026-12-30T08:38:02Z",
+      "categories": [
+        "cs.AR"
+      ],
+      "keywords": [
+        "cs.AR"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48007v1",
+      "abs_url": "http://arxiv.org/abs/2612.48007v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48709",
+      "source": "arxiv",
+      "title": "Cache Once, Adapt Loops in Looped Diffusion Language Models",
+      "authors": [
+        "Qi Lu",
+        "Wenrui Zhu",
+        "Yiran Zhu",
+        "Zilin Li",
+        "Xuran Wang",
+        "Chuhan Song",
+        "Yucheng Zhao",
+        "Wei Yang",
+        "Wencheng Ye",
+        "Yinqiao Lu",
+        "Xiaopeng Tan",
+        "David Yuanda Gan",
+        "Zitao Su",
+        "Yuhua Jiang"
+      ],
+      "abstract": "Looped diffusion language models run a shared block of layers for several loops within each denoising step. Their default decoder restarts the loops at every step and keeps a cache for every loop, although consecutive steps differ by only a few tokens. We find that the remedy of autoregressive looped models, fewer loops reading the deepest cache, fails here: tokens restarted from noise gain much less from that cache than tokens continuing from the previous step, and may even be harmed. We therefore propose COAL (Cache Once, Adapt Loops), a training-free decoder that carries loop states across steps, keeps one cache copy per layer, and adds loops only when the states have not settled, judged by their change or by the surprisal of newly committed tokens. For models converted from autoregressive ones, whose committed tokens encode the next token, COAL instead caches the first two loops without carrying states. A short probe of three model properties configures COAL for a new model. Across the evaluated Basil and ALoDLM settings on mathematical reasoning and code generation, pooled accuracy differences range from -0.9 to +0.5 points; on language modeling with LDLM, per-token loss changes by at most 0.003. COAL reduces sequential layers on both block-wise families and KV storage on all three. Code is available at https://github.com/CodeFernVoyager/COAL.",
+      "summary_zh": null,
+      "tldr": "Looped diffusion language models run a shared block of layers for several loops within each denoising step. Their default decoder restarts the loops at every step and keeps a cache for every loop, although consecutive steps differ by only a few tokens. We find that the remedy of autoregressive looped models, fewer loops reading the deepest cache, fails here: tokens restarted from noise gain much less from that cache than tokens continuing from the previous step, and may even be harmed. We therefore propose COAL (Cache Once, Adapt Loops), a training-free decoder that carries loop states across steps, keeps one cache copy per layer, and adds loops only when the states have not settled, judged by their change or by the surprisal of newly committed tokens. For models converted from autoregressive ones, whose committed tokens encode the next token, COAL instead caches the first two loops without carrying states. A short probe of three model properties configures COAL for a new model. Across the evaluated Basil and ALoDLM settings on mathematical reasoning and code generation, pooled accuracy differences range from -0.9 to +0.5 points; on language modeling with LDLM, per-token loss changes by at most 0.003. COAL reduces sequential layers on both block-wise families and KV storage on all three. Code is available at https://github.com/CodeFernVoyager/COAL.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.1179,
+      "published_at": "2026-12-30T15:57:52Z",
+      "updated_at": "2026-12-30T15:57:52Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48709v1",
+      "abs_url": "http://arxiv.org/abs/2612.48709v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.49109",
+      "source": "arxiv",
+      "title": "Learning When to Forget at Long Contexts",
+      "authors": [
+        "Jatin Prakash",
+        "Aviv Bick",
+        "Luke McDermott",
+        "Rajesh Ranganath",
+        "Albert Gu",
+        "Nimit Sohoni"
+      ],
+      "abstract": "Decay-based position encodings such as ALiBi and FoX favor nearby tokens by down-weighting distant ones. This recency bias aids language modeling and extrapolation beyond the training length, where rotation-based encodings such as RoPE fail. However, this bias also makes the model forget distant information, hurting recall at long contexts. At the other extreme, removing the position encoding entirely (NoPE) keeps every token reachable, but without any recency bias language modeling suffers. Neither approach suits every query token: some need local context, others need distant information. Since attention keeps every past token in the cache already, each query could set its own decay at read time. To do just that, we introduce Query-Dependent Decay (QDecay), a controller that sets the strength of the decay for each query: keeping it to favor recent tokens, or removing it entirely to recover NoPE. Applied to ALiBi, QDecay keeps perplexity stable through 16x the training length, where every other tested encoding degrades. On RULER recall tasks, it beats every baseline by at least 17 absolute points at 32K and 64K, and after context extension to 128K, it more than doubles the recall of the strongest baseline. These gains come at no cost at short context, where QDecay matches the best tested encodings and outperforms RoPE. QDecay adds under 0.1% parameters, and is fully compatible with fast FlashAttention-style algorithms. Our efficient kernels are available at https://github.com/bicycleman15/qdecay",
+      "summary_zh": null,
+      "tldr": "Decay-based position encodings such as ALiBi and FoX favor nearby tokens by down-weighting distant ones. This recency bias aids language modeling and extrapolation beyond the training length, where rotation-based encodings such as RoPE fail. However, this bias also makes the model forget distant information, hurting recall at long contexts. At the other extreme, removing the position encoding entirely (NoPE) keeps every token reachable, but without any recency bias language modeling suffers. Neither approach suits every query token: some need local context, others need distant information. Since attention keeps every past token in the cache already, each query could set its own decay at read time. To do just that, we introduce Query-Dependent Decay (QDecay), a controller that sets the strength of the decay for each query: keeping it to favor recent tokens, or removing it entirely to recover NoPE. Applied to ALiBi, QDecay keeps perplexity stable through 16x the training length, where every other tested encoding degrades. On RULER recall tasks, it beats every baseline by at least 17 absolute points at 32K and 64K, and after context extension to 128K, it more than doubles the recall of the strongest baseline. These gains come at no cost at short context, where QDecay matches the best tested encodings and outperforms RoPE. QDecay adds under 0.1% parameters, and is fully compatible with fast FlashAttention-style algorithms. Our efficient kernels are available at https://github.com/bicycleman15/qdecay",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.LG主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.1059,
+      "published_at": "2026-12-30T18:49:49Z",
+      "updated_at": "2026-12-30T18:49:49Z",
+      "categories": [
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.49109v1",
+      "abs_url": "http://arxiv.org/abs/2612.49109v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.48131",
+      "source": "arxiv",
+      "title": "LGMem: Lightweight Graph Memory for Long-Term Conversational Agents",
+      "authors": [
+        "Zhipeng Zhang",
+        "Haoran Xiong",
+        "Yang Yang",
+        "Junbo Wang",
+        "Yipeng Yu",
+        "Guoqing Chao",
+        "Liang Yao"
+      ],
+      "abstract": "Agents engaged in sustained interactions need to accurately recover dispersed and evolving facts from growing dialogue histories. Existing structured memory systems face two challenges: (1) how to construct memory cost-effectively while preserving fine-grained evidence; and (2) how to reliably obtain sufficient evidence from memory. To address these challenges, we introduce Lightweight Graph Memory (LGMem), a memory framework that combines efficient memory construction with reflection-guided iterative retrieval. During construction, LGMem uses lightweight entity and keyword extraction to incrementally connect original sentences through shared anchors, building graph memory that retains raw dialogue evidence without calls to large language models (LLMs). At query time, LGMem uses local graph propagation to retrieve candidate evidence across sessions and stateful reflection to identify evidence gaps and iteratively refine queries to gather missing evidence. Experiments across multiple benchmarks show consistent QA gains over strong baselines. With GPT-5.6-Luna, LGMem improves QA accuracy on LongMemEval-S by 2.5% relative to the strongest baseline while reducing generative token consumption for memory construction and access by 97.95%. On BEAM, LGMem significantly outperforms the strongest baselines across dialogue histories ranging from 100K to 1M tokens, achieving relative QA score improvements of 8.4%--13.3% and token reductions of 28.2%--84.5%, demonstrating a favorable trade-off between QA performance and token cost.",
+      "summary_zh": null,
+      "tldr": "Agents engaged in sustained interactions need to accurately recover dispersed and evolving facts from growing dialogue histories. Existing structured memory systems face two challenges: (1) how to construct memory cost-effectively while preserving fine-grained evidence; and (2) how to reliably obtain sufficient evidence from memory. To address these challenges, we introduce Lightweight Graph Memory (LGMem), a memory framework that combines efficient memory construction with reflection-guided iterative retrieval. During construction, LGMem uses lightweight entity and keyword extraction to incrementally connect original sentences through shared anchors, building graph memory that retains raw dialogue evidence without calls to large language models (LLMs). At query time, LGMem uses local graph propagation to retrieve candidate evidence across sessions and stateful reflection to identify evidence gaps and iteratively refine queries to gather missing evidence. Experiments across multiple benchmarks show consistent QA gains over strong baselines. With GPT-5.6-Luna, LGMem improves QA accuracy on LongMemEval-S by 2.5% relative to the strongest baseline while reducing generative token consumption for memory construction and access by 97.95%. On BEAM, LGMem significantly outperforms the strongest baselines across dialogue histories ranging from 100K to 1M tokens, achieving relative QA score improvements of 8.4%--13.3% and token reductions of 28.2%--84.5%, demonstrating a favorable trade-off between QA performance and token cost.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.0969,
+      "published_at": "2026-12-30T09:56:58Z",
+      "updated_at": "2026-12-30T09:56:58Z",
+      "categories": [
+        "cs.CL"
+      ],
+      "keywords": [
+        "cs.CL"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.48131v1",
+      "abs_url": "http://arxiv.org/abs/2612.48131v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    },
+    {
+      "id": "arxiv:2612.49068",
+      "source": "arxiv",
+      "title": "CD-Spec: Lossless Cross-Block Self-Speculative Decoding for Continuous Diffusion Language Models",
+      "authors": [
+        "Keyi Li",
+        "Ziao Xiao",
+        "Yufei Ma"
+      ],
+      "abstract": "Continuous diffusion and flow language models (CDLMs) achieve strong reasoning, coding, and instruction-following performance through iterative bidirectional refinement. However, in blockwise generation, waiting for each block to finish all $T$ refinement steps before starting the next limits decoding speed, while shortcuts that skip steps or alter the sampler can compromise generation quality. We find that a block's interim predicted token sequence often matches its final output well before step $T$, even as its continuous state continues to evolve. We propose a training-free, algorithmically lossless cross-block self-speculative trajectory pipeline, CD-Spec, that uses these interim predictions as provisional prefixes to advance the active block and a cascade of future blocks together in one packed forward pass. For models where earlier blocks influence later ones solely through committed discrete tokens, confirming provisional prefixes lets downstream blocks directly retain their completed steps along native serial trajectories. When interim predictions shift, mid-flight hot-swap redirects downstream blocks to the updated prefix, while a bounded Vault caches detached trajectories and restores them if an earlier prefix recurs. To avoid wide-block compute saturation, a marginal-cost gate limits speculative depth using profiled GPU step latency. Across six configurations of four models from three families (Lafa, LLaCO, and Sigma) and four benchmarks, our pipeline achieves $1.50\\times$--$4.94\\times$ average decoding speedup without altering the native sampling rule.",
+      "summary_zh": null,
+      "tldr": "Continuous diffusion and flow language models (CDLMs) achieve strong reasoning, coding, and instruction-following performance through iterative bidirectional refinement. However, in blockwise generation, waiting for each block to finish all $T$ refinement steps before starting the next limits decoding speed, while shortcuts that skip steps or alter the sampler can compromise generation quality. We find that a block's interim predicted token sequence often matches its final output well before step $T$, even as its continuous state continues to evolve. We propose a training-free, algorithmically lossless cross-block self-speculative trajectory pipeline, CD-Spec, that uses these interim predictions as provisional prefixes to advance the active block and a cascade of future blocks together in one packed forward pass. For models where earlier blocks influence later ones solely through committed discrete tokens, confirming provisional prefixes lets downstream blocks directly retain their completed steps along native serial trajectories. When interim predictions shift, mid-flight hot-swap redirects downstream blocks to the updated prefix, while a bounded Vault caches detached trajectories and restores them if an earlier prefix recurs. To avoid wide-block compute saturation, a marginal-cost gate limits speculative depth using profiled GPU step latency. Across six configurations of four models from three families (Lafa, LLaCO, and Sigma) and four benchmarks, our pipeline achieves $1.50\\times$--$4.94\\times$ average decoding speedup without altering the native sampling rule.",
+      "recommendation_reason": "推荐理由：这篇论文与您近期关注的cs.CL、cs.LG主题相近，且在今日候选中相关性较高。",
+      "relevance_score": 4.0585,
+      "published_at": "2026-12-30T18:37:51Z",
+      "updated_at": "2026-12-30T18:37:51Z",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "keywords": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "affiliations": [],
+      "pdf_url": "https://arxiv.org/pdf/2612.49068v1",
+      "abs_url": "http://arxiv.org/abs/2612.49068v1",
+      "code_url": null,
+      "project_url": null,
+      "doi": null
+    }
+  ]
+}
